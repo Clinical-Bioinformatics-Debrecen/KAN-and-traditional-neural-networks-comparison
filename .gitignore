@@ -1,0 +1,22 @@
+
+# Raw downloaded data
+data/raw/
+data/processed/
+
+# Sequence files
+*.fna
+*.fasta
+*.fastq
+*.fq
+*.fa
+*.zip
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Temporary files
+*.tmp
+*.log
