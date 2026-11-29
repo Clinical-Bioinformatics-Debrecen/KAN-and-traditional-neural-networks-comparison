@@ -1,5 +1,17 @@
+#!/usr/bin/env python3
 
+"""
+Create a clustered ANI heatmap from pairwise ANI results.
+
+Builds a symmetric ANI matrix, performs hierarchical
+clustering and saves the reordered matrix, genome order
+and heatmap.
+"""
+
+import argparse
 import csv
+import math
+
 from pathlib import Path
 
 import numpy as np
@@ -12,9 +24,12 @@ from scipy.spatial.distance import squareform
 class ANIHeatmap:
     """Create a clustered heatmap from pairwise ANI results."""
 
-    def __init__(self, input_file, output_dir):
+    def __init__(self, input_file, output_dir, species, label=None):
+
         self.input_file = Path(input_file)
         self.output_dir = Path(output_dir)
+        self.species = species
+        self.label = label or species
 
         self.genomes = []
         self.ani_matrix = None
@@ -22,30 +37,93 @@ class ANIHeatmap:
     def load_data(self):
         """Load pairwise ANI values and build a symmetric matrix."""
 
-        pairs = []
+        pairs = {}
         genome_set = set()
 
+        if not self.input_file.is_file():
+            raise FileNotFoundError(
+                f"Input file not found: {self.input_file}"
+            )
+
+        required_fields = {
+            "genome_1",
+            "genome_2",
+            "mean_ANI"
+        }
+
         with self.input_file.open(
-            "r", encoding="utf-8", newline=""
+            "r",
+            encoding="utf-8",
+            newline=""
         ) as file:
 
             reader = csv.DictReader(file, delimiter="\t")
 
-            for row in reader:
-                genome_1 = row["genome_1"]
-                genome_2 = row["genome_2"]
+            if not reader.fieldnames:
+                raise ValueError("Input file has no header.")
 
-                genome_set.add(genome_1)
-                genome_set.add(genome_2)
+            missing_fields = required_fields - set(reader.fieldnames)
 
-                pairs.append((
-                    genome_1,
-                    genome_2,
-                    float(row["mean_ANI"])
-                ))
+            if missing_fields:
+                raise ValueError(
+                    f"Missing required columns: {missing_fields}"
+                )
+
+            for line_number, row in enumerate(reader, start=2):
+
+                genome_1 = row["genome_1"].strip()
+                genome_2 = row["genome_2"].strip()
+
+                if not genome_1 or not genome_2:
+                    raise ValueError(
+                        f"Missing genome accession in row {line_number}"
+                    )
+
+                if genome_1 == genome_2:
+                    raise ValueError(
+                        f"Self-comparison found in row {line_number}"
+                    )
+
+                try:
+                    ani = float(row["mean_ANI"])
+
+                except (ValueError, TypeError):
+                    raise ValueError(
+                        f"Missing or invalid mean ANI in row {line_number}"
+                    )
+
+                if not math.isfinite(ani) or not 0 <= ani <= 100:
+                    raise ValueError(
+                        f"Invalid ANI value in row {line_number}: {ani}"
+                    )
+
+                genome_set.update([genome_1, genome_2])
+
+                pair = tuple(sorted([genome_1, genome_2]))
+
+                if pair in pairs:
+                    raise ValueError(
+                        f"Duplicate genome pair in row {line_number}: "
+                        f"{pair}"
+                    )
+
+                pairs[pair] = ani
 
         self.genomes = sorted(genome_set)
+
         n = len(self.genomes)
+
+        if n < 2:
+            raise ValueError("At least two genomes are required.")
+
+        expected_pairs = n * (n - 1) // 2
+
+        if len(pairs) != expected_pairs:
+            raise ValueError(
+                f"Incomplete pairwise ANI data: "
+                f"expected {expected_pairs} pairs, "
+                f"found {len(pairs)}."
+            )
 
         index = {
             genome: i
@@ -56,7 +134,8 @@ class ANIHeatmap:
 
         np.fill_diagonal(matrix, 100.0)
 
-        for genome_1, genome_2, ani in pairs:
+        for (genome_1, genome_2), ani in pairs.items():
+
             i = index[genome_1]
             j = index[genome_2]
 
@@ -70,8 +149,10 @@ class ANIHeatmap:
 
         self.ani_matrix = matrix
 
+        print(f"Species: {self.label}")
         print(f"Genomes loaded: {n}")
         print(f"Unique pairs: {len(pairs)}")
+        print(f"Matrix dimensions: {n} x {n}")
         print(f"Minimum ANI: {np.min(matrix):.4f}%")
         print(f"Maximum ANI: {np.max(matrix):.4f}%")
 
@@ -81,7 +162,9 @@ class ANIHeatmap:
         distance_matrix = 100.0 - self.ani_matrix
 
         distance_matrix = np.clip(
-            distance_matrix, 0.0, None
+            distance_matrix,
+            0.0,
+            None
         )
 
         condensed = squareform(
@@ -104,27 +187,50 @@ class ANIHeatmap:
             exist_ok=True
         )
 
-        matrix_file = self.output_dir / "ecoli_ani_matrix.tsv"
+        matrix_file = (
+            self.output_dir /
+            f"{self.species}_ani_matrix.tsv"
+        )
 
-        with matrix_file.open("w", newline="") as file:
+        with matrix_file.open(
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as file:
+
             writer = csv.writer(file, delimiter="\t")
 
-            writer.writerow(["Genome"] + ordered_genomes)
+            writer.writerow(
+                ["Genome"] + ordered_genomes
+            )
 
             for genome, values in zip(
-                ordered_genomes, ordered_matrix
+                ordered_genomes,
+                ordered_matrix
             ):
+
                 writer.writerow([
                     genome,
                     *[f"{value:.4f}" for value in values]
                 ])
 
-        order_file = self.output_dir / "ecoli_ani_cluster_order.tsv"
+        order_file = (
+            self.output_dir /
+            f"{self.species}_ani_cluster_order.tsv"
+        )
 
-        with order_file.open("w", newline="") as file:
+        with order_file.open(
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as file:
+
             writer = csv.writer(file, delimiter="\t")
 
-            writer.writerow(["Cluster_order", "Assembly_accession"])
+            writer.writerow([
+                "Cluster_order",
+                "Assembly_accession"
+            ])
 
             for i, genome in enumerate(ordered_genomes, 1):
                 writer.writerow([i, genome])
@@ -158,7 +264,8 @@ class ANIHeatmap:
         fig = plt.figure(figsize=(14, 12))
 
         grid = fig.add_gridspec(
-            2, 1,
+            2,
+            1,
             height_ratios=[1, 5],
             hspace=0.05
         )
@@ -185,7 +292,7 @@ class ANIHeatmap:
         )
 
         ax_heatmap.set_title(
-            "E. coli genome similarity based on ANI",
+            f"{self.label} genome similarity based on ANI",
             fontsize=15,
             pad=12
         )
@@ -205,35 +312,77 @@ class ANIHeatmap:
             pad=0.02
         )
 
-        colorbar.set_label("Average Nucleotide Identity (%)")
+        colorbar.set_label(
+            "Average Nucleotide Identity (%)"
+        )
+
+        heatmap_file = (
+            self.output_dir /
+            f"{self.species}_ani_heatmap.png"
+        )
 
         fig.savefig(
-            self.output_dir / "ecoli_ani_heatmap.png",
+            heatmap_file,
             dpi=300,
             bbox_inches="tight"
         )
 
         plt.close(fig)
 
-        print(
-            f"Heatmap saved: "
-            f"{self.output_dir / 'ecoli_ani_heatmap.png'}"
-        )
+        print(f"Heatmap saved: {heatmap_file}")
+
+    def run(self):
+
+        self.load_data()
+
+        tree = self.cluster_genomes()
+
+        self.plot(tree)
+
+        print("\nANI heatmap analysis completed successfully!")
+
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="Create a clustered ANI heatmap."
+    )
+
+    parser.add_argument(
+        "--input",
+        required=True,
+        help="Input pairwise ANI summary TSV."
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        default="results/figures",
+        help="Output directory."
+    )
+
+    parser.add_argument(
+        "--species",
+        required=True,
+        help="Species identifier, e.g. ecoli or efaecium."
+    )
+
+    parser.add_argument(
+        "--label",
+        default=None,
+        help="Display name of the species."
+    )
+
+    args = parser.parse_args()
+
+    analysis = ANIHeatmap(
+        input_file=args.input,
+        output_dir=args.output_dir,
+        species=args.species,
+        label=args.label
+    )
+
+    analysis.run()
 
 
 if __name__ == "__main__":
-
-    analysis = ANIHeatmap(
-        input_file=(
-            "results/metrics/ecoli_pairwise_summary.tsv"
-        ),
-        output_dir="results/figures"
-    )
-
-    analysis.load_data()
-
-    tree = analysis.cluster_genomes()
-
-    analysis.plot(tree)
-
-    print("\nANI heatmap analysis completed successfully!")
+    main()

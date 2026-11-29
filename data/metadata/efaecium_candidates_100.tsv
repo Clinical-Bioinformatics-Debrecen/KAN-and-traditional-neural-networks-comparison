@@ -1,0 +1,101 @@
+Assembly Accession	Organism Name	Organism Taxonomic ID	Organism Infraspecific Names Strain	Assembly Name	Assembly Level	Assembly Status	Assembly Release Date	Assembly Stats Total Sequence Length	Assembly Stats Number of Contigs	Assembly Stats GC Percent	CheckM completeness	CheckM contamination
+GCF_009734005.1	Enterococcus faecium	1352	SRR24	ASM973400v2	Complete Genome	current	2020-02-05	2919198	2	38	99.61	0.31
+GCF_001298485.1	Enterococcus faecium	1352	64/3	ASM129848v1	Complete Genome	current	2015-09-24	2572333	1	38	98.77	0.13
+GCF_001412695.1	Enterococcus faecium	1352	UW7606x64/3 TC1	ASM141269v1	Complete Genome	current	2015-10-26	2753355	2	38	98.72	0.13
+GCF_001518735.1	Enterococcus faecium	1352	6E6	ASM151873v1	Complete Genome	current	2016-01-20	3397853	3	37.5	99.05	0.41
+GCF_001587115.1	Enterococcus faecium	1352	UW8175	ASM158711v1	Complete Genome	current	2016-03-11	2878192	4	38	99.16	0.13
+GCF_001635875.1	Enterococcus faecium	1352	E39	ASM163587v1	Complete Genome	current	2016-05-02	3108034	6	38	98.35	0.13
+GCF_001720945.1	Enterococcus faecium	1352	ISMMS_VRE_1	ASM172094v1	Complete Genome	current	2016-09-07	3259287	6	37.5	99.21	1.49
+GCF_001721065.1	Enterococcus faecium	1352	ISMMS_VRE_7	ASM172106v1	Complete Genome	current	2016-09-07	3221354	5	37.5	98.22	0.13
+GCF_001721905.1	Enterococcus faecium	1352	ISMMS_VRE_11	ASM172190v1	Complete Genome	current	2016-09-08	3140297	7	38	97.3
+GCF_001750885.1	Enterococcus faecium	1352	E745	ASM175088v1	Complete Genome	current	2016-10-03	3168410	7	37.5	98.58	0.13
+GCF_001886635.1	Enterococcus faecium	1352	E1	ASM188663v1	Complete Genome	current	2016-11-28	3208737	5	37.5	99.51	0.13
+GCF_001895905.1	Enterococcus faecium	1352	VRE001	ASM189590v1	Complete Genome	current	2016-12-09	3242672	4	38	99.07	0.62
+GCF_001953235.1	Enterococcus faecium	1352	ISMMS_VRE_12	ASM195323v1	Complete Genome	current	2017-01-17	3130591	5	38	99.06	0.13
+GCF_001953255.1	Enterococcus faecium	1352	ISMMS_VRE_9	ASM195325v1	Complete Genome	current	2017-01-17	3126703	5	38	98.67	0.13
+GCF_002007625.1	Enterococcus faecium	1352	2014-VREF-41	ASM200762v1	Complete Genome	current	2017-02-28	3280732	5	37.5	98.2	0.21
+GCF_002024245.1	Enterococcus faecium	1352		ASM202424v1	Complete Genome	current	2017-03-09	3255197	7	37.5	98.69	0.18
+GCF_002025045.1	Enterococcus faecium	1352		ASM202504v1	Complete Genome	current	2017-03-13	3392168	4	37.5	99.02	0.21
+GCF_002025065.1	Enterococcus faecium	1352		ASM202506v1	Complete Genome	current	2017-03-13	3238466	4	37.5	98.76	0.21
+GCF_002334625.1	Enterococcus faecium	1352	K60-39	ASM233462v1	Complete Genome	current	2017-09-21	3071612	5	37.5	97.25	0.18
+GCF_002442955.1	Enterococcus faecium	1352	A_020709_82	ASM244295v1	Complete Genome	current	2017-10-04	3061821	5	38	97.8	0.13
+GCF_002761255.1	Enterococcus faecium	1352	E240	ASM276125v1	Complete Genome	current	2017-11-07	3139391	5	38	99.12	0.13
+GCF_002761275.1	Enterococcus faecium	1352	E243	ASM276127v1	Complete Genome	current	2017-11-07	3141075	5	38	99.12	0.13
+GCF_002777275.1	Enterococcus faecium	1352	E232	ASM277727v1	Complete Genome	current	2017-11-16	3139512	5	38	99.12	0.13
+GCF_002831505.1	Enterococcus faecium	1352	LS170308	ASM283150v1	Complete Genome	current	2017-12-10	2686446	2	38	98.35	0.28
+GCF_002848385.1	Enterococcus faecium	1352	SC4	ASM284838v1	Complete Genome	current	2017-12-28	3168533	3	37.5	99.17	0.13
+GCF_002848645.1	Enterococcus faecium	1352	Efaecium_ER04120.3A	ASM284864v1	Complete Genome	current	2017-12-28	3125083	5	38	99.12	0.13
+GCF_002848665.1	Enterococcus faecium	1352	Efaecium_ER04484.3A	ASM284866v1	Complete Genome	current	2017-12-28	3127550	5	38	99.12	0.13
+GCF_002848685.1	Enterococcus faecium	1352	Efaecium_ER04462.3A	ASM284868v1	Complete Genome	current	2017-12-28	3122770	5	38	99.12	0.13
+GCF_002848725.1	Enterococcus faecium	1352	Efaecium_ER04526.5A	ASM284872v1	Complete Genome	current	2017-12-28	3126139	5	38	99.12	0.13
+GCF_002848745.1	Enterococcus faecium	1352	Efaecium_ER04526.3A	ASM284874v1	Complete Genome	current	2017-12-28	3170042	5	38	99.12	0.13
+GCF_002850515.1	Enterococcus faecium	1352	WEFA23	ASM285051v1	Complete Genome	current	2018-01-03	2496099	1	38	98.41	0.13
+GCF_002880635.1	Enterococcus faecium	1352	AALTL	ASM288063v1	Complete Genome	current	2018-01-16	3111715	3	38	99.48	0.13
+GCF_002973755.2	Enterococcus faecium	1352	15-307-1	ASM297375v2	Complete Genome	current	2020-08-27	3304455	12	37.5	99.19	0.52
+GCF_002983785.1	Enterococcus faecium	1352	FDAARGOS_323	ASM298378v1	Complete Genome	current	2018-03-09	2710422	2	38	99.05	0.13
+GCF_003020685.1	Enterococcus faecium	1352	AUSMDU00004167	ASM302068v1	Complete Genome	current	2018-03-27	3200573	4	37.5	98.63	0.21
+GCF_003020705.1	Enterococcus faecium	1352	AUSMDU00004055	ASM302070v1	Complete Genome	current	2018-03-27	3177207	6	37.5	99.09	0.37
+GCF_003020725.1	Enterococcus faecium	1352	AUSMDU00004028	ASM302072v1	Complete Genome	current	2018-03-27	3185609	5	38	98.4	0.26
+GCF_003020745.1	Enterococcus faecium	1352	AUSMDU00004024	ASM302074v1	Complete Genome	current	2018-03-27	3170680	3	38	98.36	0.37
+GCF_003020765.1	Enterococcus faecium	1352	AUSMDU00004142	ASM302076v1	Complete Genome	current	2018-03-27	3202267	5	38	99.38	0.29
+GCF_003071425.1	Enterococcus faecium	1352	CFSAN059070	ASM307142v1	Complete Genome	current	2018-04-25	3149315	4	38	99.27	0.37
+GCF_003071445.1	Enterococcus faecium	1352	CFSAN059071	ASM307144v1	Complete Genome	current	2018-04-25	3152365	4	38	99.34	0.37
+GCF_003269465.1	Enterococcus faecium	1352	BM4105-RF	ASM326946v1	Complete Genome	current	2018-06-28	2683778	1	38.5	99.12	0.13
+GCF_003408975.2	Enterococcus faecium	1352	KresVSE0002	KRESVSE0002	Complete Genome	current	2025-04-15	3017427	7	38	99.39	0.32
+GCF_003408995.2	Enterococcus faecium	1352	KRESVRE0005	KresVRE0005	Complete Genome	current	2025-03-05	3022771	14	38	99.39	0.32
+GCF_003574925.1	Enterococcus faecium	1352	HY07	ASM357492v1	Complete Genome	current	2018-09-19	2865999	3	38	96.56	0.55
+GCF_003957785.1	Enterococcus faecium	1352	RBWH1	ASM395778v1	Complete Genome	current	2018-12-21	3158418	7	38	98.96	0.13
+GCF_004015145.1	Enterococcus faecium	1352	CBA7134	ASM401514v1	Complete Genome	current	2019-01-14	2837042	3	38.5	97.51	0.19
+GCF_004101385.1	Enterococcus faecium	1352	SRCM103341	ASM410138v1	Complete Genome	current	2019-01-22	2796641	3	38.5	97.32	0.88
+GCF_004103475.1	Enterococcus faecium	1352	SRCM103470	ASM410347v1	Complete Genome	current	2019-01-23	2939796	3	38	98.56	1.36
+GCF_004332055.1	Enterococcus faecium	1352	FSIS1608820	ASM433205v1	Complete Genome	current	2019-03-07	2615201	2	38	98.8	0.36
+GCF_005166365.1	Enterococcus faecium	1352	NM213	ASM516636v1	Complete Genome	current	2019-05-06	2857122	6	38	99.61	0.16
+GCF_005576735.1	Enterococcus faecium	1352	VB3240	ASM557673v1	Complete Genome	current	2019-05-22	3072272	6	38	96.61	0.23
+GCF_005886545.1	Enterococcus faecium	1352	UAMSEF_01	ASM588654v1	Complete Genome	current	2019-05-29	3132860	6	38	99.39	0.32
+GCF_005886655.1	Enterococcus faecium	1352	UAMSEF_08	ASM588665v1	Complete Genome	current	2019-05-29	3135868	6	38	99.39	0.32
+GCF_005886715.1	Enterococcus faecium	1352	UAMSEF_09	ASM588671v1	Complete Genome	current	2019-05-29	3302085	6	38	99	0.32
+GCF_005952885.1	Enterococcus faecium	1352	HOU503	ASM595288v1	Complete Genome	current	2019-06-04	3002553	6	38	98.99	0.13
+GCF_006007925.1	Enterococcus faecium	1352	VRE1	ASM600792v1	Complete Genome	current	2019-06-05	3098023	5	38	98.05	0.23
+GCF_006280355.1	Enterococcus faecium	1352	F17E0263	ASM628035v1	Complete Genome	current	2019-06-12	2930394	3	38	97.69	0.4
+GCF_006337045.1	Enterococcus faecium	1352	DB-1	ASM633704v1	Complete Genome	current	2019-06-13	2845522	4	38	99.42	1.22
+GCF_006337145.1	Enterococcus faecium	1352	HB-1	ASM633714v1	Complete Genome	current	2019-06-13	2772853	2	38	97.44	0.49
+GCF_006351785.1	Enterococcus faecium	1352	FB-1	ASM635178v1	Complete Genome	current	2019-06-16	2782065	2	38	99.57	0.83
+GCF_006351845.1	Enterococcus faecium	1352	N56454	ASM635184v1	Complete Genome	current	2019-06-16	2694097	2	38	98.85	0.59
+GCF_006575625.1	Enterococcus faecium	1352	515	ASM657562v1	Complete Genome	current	2019-07-04	3115663	5	37.5	99.45	0.18
+GCF_006741355.1	Enterococcus faecium	1352	QU 50	ASM674135v1	Complete Genome	current	2019-03-28	2749658	3	38	99.09	0.23
+GCF_007917035.2	Enterococcus faecium	1352	VVEswe-R	ASM791703v3	Complete Genome	current	2020-05-07	3263915	9	37.5	99.3	0.21
+GCF_007917315.3	Enterococcus faecium	1352	VVEswe-S	ASM791731v3	Complete Genome	current	2020-10-05	3255647	10	37.5	99.3	0.18
+GCF_007923665.2	Enterococcus faecium	1352	SCBC1	ASM792366v2	Complete Genome	current	2023-05-23	2601327	2	38	98.01	0.94
+GCF_007923785.2	Enterococcus faecium	1352	YN2-1	ASM792378v2	Complete Genome	current	2023-05-23	2557066	2	38	97.51	0.13
+GCF_007923865.2	Enterococcus faecium	1352	SC3-1	ASM792386v2	Complete Genome	current	2023-05-23	2515733	2	38	98.52	0.13
+GCF_007923885.2	Enterococcus faecium	1352	SDGJP3	ASM792388v2	Complete Genome	current	2023-05-23	2510891	2	38	95.85	0.19
+GCF_007923905.2	Enterococcus faecium	1352	HN11	ASM792390v2	Complete Genome	current	2022-11-14	2493074	2	38	97.48	0.13
+GCF_007923925.2	Enterococcus faecium	1352	HB2-2	ASM792392v2	Complete Genome	current	2022-11-14	2574218	2	38	98.54	0.13
+GCF_007923945.2	Enterococcus faecium	1352	GZ8	ASM792394v2	Complete Genome	current	2023-05-23	2676732	2	38	99.61	0.13
+GCF_007923965.2	Enterococcus faecium	1352	SDGJQ5	ASM792396v2	Complete Genome	current	2023-05-23	2703076	2	38	99.22	0.13
+GCF_008330605.1	Enterococcus faecium	1352	DMEA02	ASM833060v1	Complete Genome	current	2019-09-09	2742551	2	38.5	97.26	0.88
+GCF_008728455.1	Enterococcus faecium	1352	V1836	ASM872845v1	Complete Genome	current	2019-09-30	3274751	10	37.5	98.58	0.33
+GCF_008728475.1	Enterococcus faecium	1352	V2937	ASM872847v1	Complete Genome	current	2019-09-30	3170487	9	38	99.12	0.18
+GCF_009036045.1	Enterococcus faecium	1352	LAC7.2	ASM903604v1	Complete Genome	current	2019-10-16	2912936	3	38	99.22	0.52
+GCF_009697285.1	Enterococcus faecium	1352	VRE	ASM969728v1	Complete Genome	current	2019-11-23	3347130	6	37.5	99.38	0.13
+GCF_009938075.1	Enterococcus faecium	1352	ZY11	ASM993807v1	Complete Genome	current	2020-01-28	2736390	1	38	99.48	0.23
+GCF_009938285.1	Enterococcus faecium	1352	KUHS13	ASM993828v1	Complete Genome	current	2020-01-22	3170227	4	37.5	98.28	0.26
+GCF_010120755.1	Enterococcus faecium	1352	ZY2	ASM1012075v1	Complete Genome	current	2020-02-03	2834297	2	38	99.61	0.23
+GCF_011745645.1	Enterococcus faecium	1352	DT1-1	ASM1174564v1	Complete Genome	current	2020-03-25	2684010	1	38.5	97.14	1
+GCF_012045365.1	Enterococcus faecium	1352	BIOPOP-3 ALE	ASM1204536v1	Complete Genome	current	2020-04-06	2774080	2	38.5	97.43	0.94
+GCF_012045505.1	Enterococcus faecium	1352	BIOPOP-3 WT	ASM1204550v1	Complete Genome	current	2020-04-06	2774076	2	38.5	98.11	0.94
+GCF_012932975.2	Enterococcus faecium	1352	BA17124	ASM1293297v2	Complete Genome	current	2020-08-10	2929042	9	38	99.09	0.37
+GCF_012932985.2	Enterococcus faecium	1352	BP5067	ASM1293298v2	Complete Genome	current	2020-08-10	2918877	10	38	99.09	0.37
+GCF_012933055.2	Enterococcus faecium	1352	BP3378	ASM1293305v2	Complete Genome	current	2020-08-10	3206679	13	37.5	99.48	0.18
+GCF_012933075.2	Enterococcus faecium	1352	BP657	ASM1293307v2	Complete Genome	current	2020-08-10	3127609	7	38	99.48	0.18
+GCF_012933165.2	Enterococcus faecium	1352	A7214	ASM1293316v2	Complete Genome	current	2020-08-09	3109264	8	38	99.48	0.18
+GCF_012933195.2	Enterococcus faecium	1352	A6521	ASM1293319v2	Complete Genome	current	2020-09-30	3248079	11	37.5	99.61	0.29
+GCF_012933245.2	Enterococcus faecium	1352	A4694	ASM1293324v2	Complete Genome	current	2020-08-09	3073847	8	38	99.48	0.18
+GCF_012933265.2	Enterococcus faecium	1352	A3895	ASM1293326v2	Complete Genome	current	2020-08-09	3106441	12	38	99.61	0.29
+GCF_012933285.2	Enterococcus faecium	1352	A11051	ASM1293328v2	Complete Genome	current	2020-08-10	3087377	8	38	99.08	0.42
+GCF_012933295.2	Enterococcus faecium	1352	A15023	ASM1293329v2	Complete Genome	current	2020-08-10	3085240	6	38	99.61	0.29
+GCF_012933345.2	Enterococcus faecium	1352	A10290	ASM1293334v2	Complete Genome	current	2020-08-10	3208766	9	37.5	99.08	0.52
+GCF_013201055.1	Enterococcus faecium	1352	FS 86	ASM1320105v1	Complete Genome	current	2020-05-31	2685395	1	38.5	96.75	1
+GCF_014490015.1	Enterococcus faecium	1352	AML0157	ASM1449001v1	Complete Genome	current	2020-09-07	3317988	5	37.5	99.28	0.66
+GCF_014874615.1	Enterococcus faecium	1352	VB3338	ASM1487461v1	Complete Genome	current	2020-10-10	3206679	13	37.5	99.48	0.18
+GCF_015325925.1	Enterococcus faecium	1352	VRE3370	ASM1532592v1	Complete Genome	current	2020-11-10	3207332	5	38	99.09	0.46

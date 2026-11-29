@@ -1,11 +1,20 @@
+#!/usr/bin/env python3
 
+"""
+Analyze a lower-triangular FastANI matrix.
+Reconstruct unique genome pairs, calculate statistics
+and export pairwise ANI values.
+"""
+
+import argparse
 import csv
+import math
+
 from pathlib import Path
 from statistics import mean, median
 
 
 class AniMatrixAnalyzer:
-    """Analyze a lower-triangular FastANI matrix."""
 
     def __init__(self, matrix_file, output_file):
         self.matrix_file = Path(matrix_file)
@@ -19,39 +28,56 @@ class AniMatrixAnalyzer:
         return name.removesuffix("_chromosomes.fna")
 
     def load_matrix(self):
-        """Read ANI values and reconstruct unique genome pairs."""
+        """Read the lower-triangular ANI matrix."""
 
         lines = [
             line.strip()
-            for line in self.matrix_file.read_text().splitlines()
+            for line in self.matrix_file.read_text(
+                encoding="utf-8"
+            ).splitlines()
             if line.strip()
         ]
+
+        if not lines:
+            raise ValueError("ANI matrix is empty.")
 
         genome_count = int(lines[0])
         rows = lines[1:]
 
         if len(rows) != genome_count:
             raise ValueError(
-                f"Expected {genome_count} rows, found {len(rows)}."
+                f"Expected {genome_count} rows, "
+                f"found {len(rows)}."
             )
 
         for i, line in enumerate(rows):
+
             fields = line.split()
 
-            if len(fields) != i + 1:
+            expected_fields = i + 1
+
+            if len(fields) != expected_fields:
                 raise ValueError(
                     f"Invalid matrix row {i + 1}: "
-                    f"expected {i + 1} fields, found {len(fields)}."
+                    f"expected {expected_fields} fields, "
+                    f"found {len(fields)}."
                 )
 
             current_genome = self.clean_name(fields[0])
 
+            if current_genome in self.genomes:
+                raise ValueError(
+                    f"Duplicate genome in matrix: {current_genome}"
+                )
+
             for j, value in enumerate(fields[1:]):
 
-                if value.upper() in {"NA", "N/A", "NAN", "-"}:
-                    continue
-
                 ani = float(value)
+
+                if not math.isfinite(ani) or not 0 <= ani <= 100:
+                    raise ValueError(
+                        f"Invalid ANI value in row {i + 1}: {value}"
+                    )
 
                 self.pairs.append({
                     "genome_1": self.genomes[j],
@@ -63,13 +89,21 @@ class AniMatrixAnalyzer:
 
         expected_pairs = genome_count * (genome_count - 1) // 2
 
+        if len(self.pairs) != expected_pairs:
+            raise ValueError(
+                f"Expected {expected_pairs} unique pairs, "
+                f"found {len(self.pairs)}."
+            )
+
         print(f"Genomes analyzed: {genome_count}")
         print(f"Expected unique pairs: {expected_pairs}")
         print(f"ANI values available: {len(self.pairs)}")
-        print(f"Missing ANI values: {expected_pairs - len(self.pairs)}")
+        print(
+            f"Missing ANI values: "
+            f"{expected_pairs - len(self.pairs)}"
+        )
 
     def calculate_statistics(self):
-        """Calculate descriptive statistics of ANI values."""
 
         values = [pair["ANI"] for pair in self.pairs]
 
@@ -87,7 +121,11 @@ class AniMatrixAnalyzer:
         print("--------------------------")
 
         for threshold in [99.9, 99.5, 99.0, 98.0, 95.0]:
-            count = sum(value >= threshold for value in values)
+
+            count = sum(
+                value >= threshold
+                for value in values
+            )
 
             print(
                 f"ANI >= {threshold}%: "
@@ -95,7 +133,6 @@ class AniMatrixAnalyzer:
             )
 
     def show_similar_pairs(self, number=15):
-        """Display the most similar genome pairs."""
 
         ordered = sorted(
             self.pairs,
@@ -104,17 +141,17 @@ class AniMatrixAnalyzer:
         )
 
         print(f"\nTop {number} most similar genome pairs")
-        print("-" * 75)
+        print("-" * 80)
 
         for pair in ordered[:number]:
+
             print(
-                f'{pair["ANI"]:9.4f}%  '
-                f'{pair["genome_1"]}  vs  '
+                f'{pair["ANI"]:.4f}%  '
+                f'{pair["genome_1"]} vs '
                 f'{pair["genome_2"]}'
             )
 
     def show_different_pairs(self, number=15):
-        """Display the least similar genome pairs with reported ANI."""
 
         ordered = sorted(
             self.pairs,
@@ -122,17 +159,17 @@ class AniMatrixAnalyzer:
         )
 
         print(f"\nTop {number} least similar genome pairs")
-        print("-" * 75)
+        print("-" * 80)
 
         for pair in ordered[:number]:
+
             print(
-                f'{pair["ANI"]:9.4f}%  '
-                f'{pair["genome_1"]}  vs  '
+                f'{pair["ANI"]:.4f}%  '
+                f'{pair["genome_1"]} vs '
                 f'{pair["genome_2"]}'
             )
 
     def save_results(self):
-        """Save all unique pairwise ANI values to CSV."""
 
         self.output_file.parent.mkdir(
             parents=True,
@@ -156,6 +193,7 @@ class AniMatrixAnalyzer:
         print(f"\nResults saved to: {self.output_file}")
 
     def run(self):
+
         self.load_matrix()
         self.calculate_statistics()
         self.show_similar_pairs()
@@ -163,11 +201,33 @@ class AniMatrixAnalyzer:
         self.save_results()
 
 
-if __name__ == "__main__":
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="Analyze a FastANI lower-triangular matrix."
+    )
+
+    parser.add_argument(
+        "--matrix",
+        required=True,
+        help="Input FastANI matrix file."
+    )
+
+    parser.add_argument(
+        "--output",
+        required=True,
+        help="Output CSV file for pairwise ANI values."
+    )
+
+    args = parser.parse_args()
 
     analyzer = AniMatrixAnalyzer(
-        matrix_file="results/metrics/ecoli_all_vs_all.tsv.matrix",
-        output_file="results/metrics/ecoli_ani_pairs.csv"
+        args.matrix,
+        args.output
     )
 
     analyzer.run()
+
+
+if __name__ == "__main__":
+    main()
