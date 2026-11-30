@@ -159,7 +159,7 @@ Az előzetesen kiválasztott genomok:
 | 9 | GCF_001900315.1 | C4 |
 | 10 | GCF_000931565.1 | MNCRE44 |
 
-## 8. A feldolgozás során létrehozott Python-programok
+## 7. A feldolgozás során létrehozott Python-programok
 
 | Program | Feladat |
 |---|---|
@@ -174,7 +174,7 @@ Az előzetesen kiválasztott genomok:
 | `prepare_genome_selection.py` | Kiválasztási táblázat készítése |
 | `select_representative_genomes.py` | Reprezentatív genomok előzetes kiválasztása |
 
-## 10. Következő lépések
+## 8. Következő lépések
 
 Az *E. coli* feldolgozása után ugyanezt a módszertani folyamatot alkalmazzuk a további hat baktériumcsoportnál:
 
