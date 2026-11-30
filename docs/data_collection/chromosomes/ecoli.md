@@ -163,7 +163,6 @@ Az előzetesen kiválasztott genomok:
 | Program | Feladat |
 |---|---|
 | `download_and_extract_chromosomes.py` | Assemblyk letöltése és feldolgozása |
-| `extract_chromosomes.py` | Kromoszómák elkülönítése |
 | `analyze_ani_matrix.py` | ANI-statisztikák |
 | `analyze_pairwise_ani.py` | Páronkénti ANI-elemzés |
 | `plot_ani_heatmap.py` | ANI-hőtérkép készítése |
