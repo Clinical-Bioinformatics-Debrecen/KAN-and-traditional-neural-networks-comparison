@@ -44,7 +44,6 @@ Egy bakteriális assembly tartalmazhat kromoszómát és plazmidokat is. Mivel a
 A feldolgozáshoz az alábbi Python-programokat készítettük:
 
 - `scripts/download/download_and_extract_chromosomes.py`
-- `scripts/preprocessing/extract_chromosomes.py`
 
 A 100 assemblyből kinyert kromoszómaszekvenciákat külön FASTA-fájlokban tároltuk.
 
