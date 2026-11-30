@@ -34,27 +34,13 @@ A kromoszómaosztály kialakításához hét baktériumcsoport genomjait tervezz
 | Enterobacter spp. | 10 | Tervezés alatt |
 | **Összesen** | **70** | |
 
-Az egyes baktériumcsoportok részletes adatgyűjtési és feldolgozási dokumentációja:
-
-- [Escherichia coli](chromosomes/ecoli.md)
-- [Enterococcus faecium](chromosomes/enterococcus_faecium.md)
-- [Staphylococcus aureus](chromosomes/staphylococcus_aureus.md)
-- [Klebsiella pneumoniae](chromosomes/klebsiella_pneumoniae.md)
-- [Acinetobacter baumannii](chromosomes/acinetobacter_baumannii.md)
-- [Pseudomonas aeruginosa](chromosomes/pseudomonas_aeruginosa.md)
-- [Enterobacter spp.](chromosomes/enterobacter.md)
-
 ## 4. Plazmidok
 
 A plazmidszekvenciák gyűjtése a PLSDB2 adatbázisból történik.
 
-A részletes adatgyűjtési és feldolgozási módszertan később kerül dokumentálásra.
-
 ## 5. Bakteriofágok
 
 A bakteriofág-genomok gyűjtése a PhageScope adatbázisból történik.
-
-A továbbiakban a megfelelő DNS-genomok kiválasztása, minőségellenőrzése és redundanciavizsgálata is szükséges.
 
 ## 6. Általános adatfeldolgozási munkafolyamat
 
@@ -63,10 +49,9 @@ Az adatgyűjtés és előfeldolgozás fő lépései:
 1. Genomok és szekvenciák kiválasztása a megfelelő adatbázisokból.
 2. Adatok letöltése és metaadatok mentése.
 3. A megfelelő DNS-szekvenciák elkülönítése.
-4. Minőségellenőrzés.
-5. Genetikai hasonlóság és redundancia vizsgálata.
-6. Reprezentatív szekvenciák kiválasztása.
-7. A feldolgozott adatok dokumentálása.
+4. Genetikai hasonlóság és redundancia vizsgálata.
+5. Reprezentatív szekvenciák kiválasztása.
+6. A feldolgozott adatok dokumentálása.
 
 ## 7. Következő feldolgozási lépések
 
@@ -75,5 +60,4 @@ A referencia-adatbázisok kialakítása után:
 - DNS-szekvenciák fragmentálása;
 - k-mer alapú reprezentáció kialakítása;
 - tanító-, validációs- és teszthalmaz létrehozása;
-- a genomok közötti adatátfedés és data leakage elkerülése;
 - gépi tanulási modellek tanítása és értékelése.
