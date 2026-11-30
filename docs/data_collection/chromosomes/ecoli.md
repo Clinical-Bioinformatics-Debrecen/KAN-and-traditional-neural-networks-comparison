@@ -2,18 +2,8 @@
 # Escherichia coli – kromoszóma-adatgyűjtés
 
 **Adatforrás:** NCBI RefSeq  
-**Adatgyűjtés állapota:** Előzetes reprezentatív genomkiválasztás elkészült  
-**Dátum:** 2026. november
 
-## 1. A vizsgálat célja
-
-A projekt célja olyan gépi tanulási modell kidolgozása, amely rövid DNS-szekvencia-fragmentumok alapján képes megállapítani, hogy azok milyen típusú genetikai elemből származnak.
-
-Az egyik vizsgált osztályt a baktériumkromoszómák alkotják. Ehhez az *Escherichia coli* az elsőként feldolgozott baktériumfaj.
-
-A kiválasztott genomok a későbbi adat-előfeldolgozás és gépi tanulási modellezés alapjául szolgálnak.
-
-## 2. Adatforrás és genomjelöltek kiválasztása
+## 1. Adatforrás és genomjelöltek kiválasztása
 
 Az adatokat az NCBI RefSeq adatbázisból gyűjtöttük.
 
@@ -39,23 +29,17 @@ datasets summary genome taxon "Escherichia coli" \
 
 Összesen 100 genom-assembly metaadatait gyűjtöttük össze.
 
-**Fontos módszertani megjegyzés:** a `--limit 100` paraméter az első 100 visszaadott rekord lekérdezését korlátozza. Ez nem véletlenszerű mintavétel. A 100 genom egy előzetes jelölthalmazt alkot, és nem tekinthető az *E. coli* teljes genetikai változatosságát reprezentáló mintának.
+**Fontos módszertani megjegyzés:** a `--limit 100` paraméter az első 100 visszaadott rekord lekérdezését korlátozza. 
 
-A metaadatok JSONL- és TSV-formátumban kerültek mentésre.
+A metaadatok TSV-formátumban kerültek feltöltésre.
 
 Főbb fájlok:
 
-- `data/metadata/ecoli_candidates_100.jsonl`
 - `data/metadata/ecoli_candidates_100.tsv`
-- `data/metadata/ecoli_accessions_100.txt`
 
-## 3. Genomok letöltése és a kromoszómák elkülönítése
-
-A teljes assemblyk letöltése során az NCBI által biztosított szekvenciajelentéseket is felhasználtuk.
+## 2. Genomok letöltése és a kromoszómák elkülönítése
 
 Egy bakteriális assembly tartalmazhat kromoszómát és plazmidokat is. Mivel a projektben ezek külön osztályokat képviselnek, szükséges volt a különválasztásuk.
-
-A `sequence_report.jsonl` információi alapján a kromoszómákat elkülönítettük a plazmidszekvenciáktól.
 
 A feldolgozáshoz az alábbi Python-programokat készítettük:
 
@@ -64,9 +48,7 @@ A feldolgozáshoz az alábbi Python-programokat készítettük:
 
 A 100 assemblyből kinyert kromoszómaszekvenciákat külön FASTA-fájlokban tároltuk.
 
-Az eredeti letöltött assemblyk és FASTA-fájlok helyi adatmappában maradnak; a GitHub repositoryban a feldolgozó programok, metaadatok és eredmények kerülnek megőrzésre.
-
-## 4. Genetikai hasonlóság vizsgálata – FastANI
+## 3. Genetikai hasonlóság vizsgálata – FastANI
 
 A genomok közötti genetikai hasonlóságot FastANI segítségével vizsgáltuk.
 
@@ -102,7 +84,7 @@ A FastANI-eredmények:
 - `results/metrics/ecoli_pairwise_summary.tsv`
 - `results/metrics/ecoli_high_similarity_pairs.tsv`
 
-## 5. ANI-alapú klaszterezés
+## 4. ANI-alapú klaszterezés
 
 A páronkénti ANI-értékekből genetikai távolságmátrixot készítettünk:
 
@@ -130,9 +112,7 @@ Eredményfájlok:
 - `results/figures/ecoli_ani_cluster_order.tsv`
 - `results/metrics/ecoli_cluster_assignments.tsv`
 
-A klaszterezés feltáró elemzésként szolgált. A klaszterazonosítók nem jelentenek önmagukban biológiailag igazolt leszármazási csoportokat.
-
-## 6. Genomminőségi ellenőrzés
+## 5. Genomminőségi ellenőrzés
 
 A genomok minőségét az NCBI metaadatokban elérhető CheckM completeness és contamination értékek alapján vizsgáltuk.
 
@@ -154,23 +134,13 @@ Eredmények:
 | Legfeljebb 2%-os contamination | 97 |
 | Mindkét kritériumnak megfelelt | 97 |
 
-Két genom magas szennyezettségi értéket mutatott, egynél pedig hiányoztak a szükséges minőségi adatok.
+Két genom magas szennyezettségi értéket mutatott, egynél pedig hiányoztak a szükséges minőségi adatok. A 97 megfelelő minőségű genom alkotta a további kiválasztás alapját.
 
-A három külön kezelendő genom:
-
-- GCF_000967155.2 – hiányzó minőségi adatok
-- GCF_001721525.1 – 2,16% contamination
-- GCF_001900355.1 – 10,92% contamination
-
-A 97 megfelelő minőségű genom alkotta a további kiválasztás alapját.
-
-## 7. Tíz reprezentatív genom előzetes kiválasztása
+## 6. Tíz reprezentatív genom előzetes kiválasztása
 
 A megfelelő minőségű jelöltek közül Greedy Farthest-First Selection algoritmussal választottunk tíz genomot.
 
 A módszer először a legjobb minőségű genomot választja ki, majd minden további lépésben azt a jelöltet keresi, amelynek a legnagyobb a minimális genetikai távolsága a már kiválasztott genomoktól.
-
-A kiválasztás során a páronkénti átlagos ANI-értékeket használtuk.
 
 A genomminőség a kiválasztás kezdeti genomjának meghatározásában, valamint azonos távolság esetén a jelöltek rangsorolásában kapott szerepet.
 
@@ -189,48 +159,7 @@ Az előzetesen kiválasztott genomok:
 | 9 | GCF_001900315.1 | C4 |
 | 10 | GCF_000931565.1 | MNCRE44 |
 
-A tíz genom különböző BioSample- és BioProject-azonosítóval rendelkezik, és a 99,5%-os ANI-klaszterezésben is tíz különböző klaszterhez tartoznak.
-
-### A kiválasztott genomok páronkénti hasonlósága
-
-A tíz genom között összesen 45 egyedi genompár található.
-
-| Mutató | Eredmény |
-|---|---:|
-| Átlagos ANI | 97,1330% |
-| Medián ANI | 97,0751% |
-| Minimum ANI | 96,4758% |
-| Maximum ANI | 98,2946% |
-| Átlagos kölcsönös fragmentumlefedettség | 81,08% |
-| Medián kölcsönös fragmentumlefedettség | 80,95% |
-| Minimális kölcsönös fragmentumlefedettség | 75,14% |
-| Maximális kölcsönös fragmentumlefedettség | 87,78% |
-
-A kiválasztott genompárok mindegyikénél rendelkezésre állt mindkét irányú összehasonlítás.
-
-A tízes kiválasztás egyelőre előzetes. A genetikai távolságok és fragmentumlefedettségek megfelelő értelmezése, valamint a kiválasztási stratégia további ellenőrzése még szükséges.
-
-## 8. Ellenőrzés és eredmények tárolása
-
-A tíz kiválasztott kromoszómaszekvenciát külön könyvtárba másoltuk:
-
-`data/processed/selected/ecoli_provisional/`
-
-Az ellenőrző összegeket SHA256 algoritmussal számítottuk ki.
-
-A tíz FASTA-fájl mindegyike sikeresen átment az ellenőrzésen.
-
-Ellenőrző fájl:
-
-`results/metrics/ecoli_selected_10_sha256.txt`
-
-A kiválasztási eredmények további fájljai:
-
-- `results/metrics/ecoli_selected_10.txt`
-- `results/metrics/ecoli_representative_10_provisional.tsv`
-- `results/metrics/ecoli_selected_10_pairwise_check.tsv`
-
-## 9. A feldolgozás során létrehozott Python-programok
+## 8. A feldolgozás során létrehozott Python-programok
 
 | Program | Feladat |
 |---|---|
@@ -257,7 +186,4 @@ Az *E. coli* feldolgozása után ugyanezt a módszertani folyamatot alkalmazzuk 
 6. Enterobacter spp.
 
 A cél baktériumcsoportonként tíz megfelelő minőségű és kellően változatos genom kiválasztása.
-
-A kromoszóma-adatgyűjtés mellett külön megkezdjük a plazmidok (PLSDB2) és bakteriofágok (PhageScope) gyűjtését.
-
 A későbbi feldolgozási lépések közé tartozik a szekvenciafragmentálás, a k-mer alapú reprezentáció, a train/validation/test adathalmazok kialakítása, valamint a KAN és MLP modellek tanítása és összehasonlítása.
