@@ -1,0 +1,58 @@
+Assembly	Strain	Organism	BioSample	BioProject	Assembly_Name	Assembly_Level	Assembly_Status	Release_Date	Genome_length	Number_of_contigs	GC_Percent	Completeness	Contamination	Quality_status	Quality_reason	Cluster_99_5	Cluster_99_9	Cluster_99_0	Cluster_98_0
+GCF_905331265.2		Enterobacter cloacae	SAMEA8065834	PRJEB42440	AI2999v1_cpp	Complete Genome	current	2022-05-24	5023439	3	55	99.35	0.72	PASS	Meets quality criteria	17	21	15	4
+GCF_000770155.1	GGT036	Enterobacter cloacae	SAMN03005138	PRJNA259401	ASM77015v1	Complete Genome	current	2014-10-31	4848754	1	55	98.99	0.39	PASS	Meets quality criteria	38	54	35	4
+GCF_002303275.1	M12X01451	Enterobacter cloacae	SAMN05831100	PRJNA341281	ASM230327v1	Complete Genome	current	2017-08-01	5087499	2	55	98.24	1.04	PASS	Meets quality criteria	43	59	39	4
+GCF_009707405.1	CBG15936	Enterobacter cloacae	SAMN13288306	PRJNA589672	ASM970740v1	Complete Genome	current	2019-11-24	5171634	3	54.5	98.29	0.89	PASS	Meets quality criteria	33	47	30	4
+GCF_013376815.1	DSM 30054	Enterobacter cloacae	SAMN15299128	PRJNA640151	ASM1337681v1	Complete Genome	current	2020-06-30	5602610	3	54.5	98.99	0.42	PASS	Meets quality criteria	24	34	22	4
+GCF_016864115.1	14240244101	Enterobacter cloacae	SAMN12999973	PRJNA576640	ASM1686411v1	Complete Genome	current	2021-02-11	5006044	1	55	99.3	0.45	PASS	Meets quality criteria	6	9	5	3
+GCF_019047105.1	FDAARGOS 1431	Enterobacter cloacae	SAMN16357573	PRJNA231221	ASM1904710v1	Complete Genome	current	2021-06-28	5602625	3	54.5	99.33	0.44	PASS	Meets quality criteria	24	34	22	4
+GCF_020540925.1	ECl_1.VN	Enterobacter cloacae	SAMN22169090	PRJNA769740	ASM2054092v1	Complete Genome	current	2021-10-21	4918254	1	55	98.97	0.81	PASS	Meets quality criteria	19	24	17	4
+GCF_020882135.1	POL9	Enterobacter cloacae	SAMN22871632	PRJNA777726	ASM2088213v1	Complete Genome	current	2021-11-16	5122200	3	54.5	98.72	1.18	PASS	Meets quality criteria	15	19	13	4
+GCF_021496745.1	MY490	Enterobacter cloacae	SAMN14938331	PRJNA633246	ASM2149674v1	Complete Genome	current	2022-01-18	5531740	3	54.5	99.26	1.9	PASS	Meets quality criteria	24	33	22	4
+GCF_021497605.1	GX1Z-1L	Enterobacter cloacae	SAMN18311224	PRJNA714529	ASM2149760v1	Complete Genome	current	2022-01-18	5095327	2	54.5	97.2	1.5	PASS	Meets quality criteria	11	14	9	4
+GCF_022220405.1		Enterobacter cloacae	SAMN25692586	PRJNA803974	ASM2222040v1	Complete Genome	current	2022-02-14	5163695	6	54.5	97.59	1.07	PASS	Meets quality criteria	24	31	22	4
+GCF_023238665.1	SD21	Enterobacter cloacae	SAMN26686306	PRJNA816615	ASM2323866v1	Complete Genome	current	2022-05-04	5173446	5	54.5	98.67	1.69	PASS	Meets quality criteria	22	28	20	4
+GCF_023920605.1	EFN743	Enterobacter cloacae	SAMN26208495	PRJNA473419	ASM2392060v1	Complete Genome	current	2022-06-27	5407505	4	54.5	98.64	1.36	PASS	Meets quality criteria	32	46	29	4
+GCF_024917615.1	3143	Enterobacter cloacae	SAMN28174020	PRJNA836696	ASM2491761v1	Complete Genome	current	2022-09-04	5108863	3	55	99.06	0.51	PASS	Meets quality criteria	39	55	36	4
+GCF_029873395.1	RMCH-M23-N	Enterobacter cloacae	SAMN34233931	PRJNA956928	ASM2987339v1	Complete Genome	current	2023-04-26	5177965	3	54.5	98.19	0.73	PASS	Meets quality criteria	40	56	36	4
+GCF_030166415.1	TL15	Enterobacter cloacae	SAMN35302190	PRJNA974949	ASM3016641v1	Complete Genome	current	2023-06-05	5033581	1	55	98.49	0.48	PASS	Meets quality criteria	30	44	27	4
+GCF_031851625.1	99183042147	Enterobacter cloacae	SAMN37298531	PRJNA1013080	ASM3185162v1	Complete Genome	current	2023-09-24	4854386	1	55	98.7	0.95	PASS	Meets quality criteria	13	17	11	4
+GCF_033802605.1	53EVA	Enterobacter cloacae	SAMN38124868	PRJNA599529	ASM3380260v1	Complete Genome	current	2023-11-19	5167205	4	54.5	96.8	1.44	PASS	Meets quality criteria	11	15	9	4
+GCF_040834085.1	STK66-C	Enterobacter cloacae	SAMN42392505	PRJNA1134078	ASM4083408v1	Complete Genome	current	2024-07-24	4994650	1	55	99.24	0.74	PASS	Meets quality criteria	41	57	37	4
+GCF_040892575.1	STK49-C	Enterobacter cloacae	SAMN42392504	PRJNA1134078	ASM4089257v1	Complete Genome	current	2024-07-24	4800752	2	55	98.91	0.91	PASS	Meets quality criteria	18	22	16	4
+GCF_040892585.1	STK71-C	Enterobacter cloacae	SAMN42392506	PRJNA1134078	ASM4089258v1	Complete Genome	current	2024-07-24	4924798	1	55	99	0.71	PASS	Meets quality criteria	35	49	32	4
+GCF_043974055.1	ECC-003	Enterobacter cloacae	SAMN39551818	PRJNA1067818	ASM4397405v1	Complete Genome	current	2024-10-28	5220595	5	54.5	98.99	1.4	PASS	Meets quality criteria	31	45	28	4
+GCF_045348775.1	STK39-C	Enterobacter cloacae	SAMN42392502	PRJNA1134078	ASM4534877v1	Complete Genome	current	2024-07-24	4873501	1	55	98.57	0.61	PASS	Meets quality criteria	14	18	12	4
+GCF_045348785.1	STK48-C	Enterobacter cloacae	SAMN42392503	PRJNA1134078	ASM4534878v1	Complete Genome	current	2024-07-24	5140115	1	54.5	99.22	0.47	PASS	Meets quality criteria	42	58	38	4
+GCF_046015535.1	2024HL-01377	Enterobacter cloacae	SAMN45712688	PRJNA288601	ASM4601553v2	Complete Genome	current	2025-11-14	4904610	1	55	98.7	0.67	PASS	Meets quality criteria	45	61	41	4
+GCF_046015545.1	2024HL-01379	Enterobacter cloacae	SAMN45712690	PRJNA288601	ASM4601554v2	Complete Genome	current	2025-11-14	4902387	1	55	98.33	0.54	PASS	Meets quality criteria	37	51	34	4
+GCF_046024435.1	2024HL-01387	Enterobacter cloacae	SAMN45712698	PRJNA288601	ASM4602443v2	Complete Genome	current	2025-11-14	4901319	1	55	98.05	0.54	PASS	Meets quality criteria	37	51	34	4
+GCF_051046885.1	19MO06SH04	Enterobacter cloacae	SAMN26198684	PRJNA800017	ASM5104688v1	Complete Genome	current	2025-06-24	4935288	4	55	97.77	1.02	PASS	Meets quality criteria	20	25	18	4
+GCF_053691555.1	20AR0121	Enterobacter cloacae	SAMN51215377	PRJNA1097666	ASM5369155v1	Complete Genome	current	2025-11-25	5529036	7	54.5	98.78	1.44	PASS	Meets quality criteria	27	40	24	4
+GCF_058354215.1	8341	Enterobacter cloacae	SAMN60395586	PRJNA1477309	ASM5835421v1	Complete Genome	current	2026-06-23	5002881	3	55	99.25	1	PASS	Meets quality criteria	39	55	36	4
+GCF_058354775.1	4192	Enterobacter cloacae	SAMN60395501	PRJNA1477309	ASM5835477v1	Complete Genome	current	2026-06-23	5333845	2	54.5	99.02	0.7	PASS	Meets quality criteria	28	41	25	4
+GCF_058355255.1	3225	Enterobacter cloacae	SAMN60395478	PRJNA1477309	ASM5835525v1	Complete Genome	current	2026-06-23	4946245	2	55	98.99	0.81	PASS	Meets quality criteria	22	27	20	4
+GCF_058408395.1	8032	Enterobacter cloacae	SAMN60395580	PRJNA1477309	ASM5840839v1	Complete Genome	current	2026-06-25	4925543	1	54.5	98.97	0.52	PASS	Meets quality criteria	34	48	31	4
+GCF_058408865.1	6486	Enterobacter cloacae	SAMN60395552	PRJNA1477309	ASM5840886v1	Complete Genome	current	2026-06-25	5091528	3	55	99.24	0.84	PASS	Meets quality criteria	16	20	14	4
+GCF_058408965.1	9057	Enterobacter cloacae	SAMN60395596	PRJNA1477309	ASM5840896v1	Complete Genome	current	2026-06-25	4906772	2	55	98.76	0.58	PASS	Meets quality criteria	18	23	16	4
+GCF_058409025.1	8862	Enterobacter cloacae	SAMN60395593	PRJNA1477309	ASM5840902v1	Complete Genome	current	2026-06-25	4927228	1	55	98.93	0.42	PASS	Meets quality criteria	28	42	25	4
+GCF_058409125.1	8477	Enterobacter cloacae	SAMN60395588	PRJNA1477309	ASM5840912v1	Complete Genome	current	2026-06-25	5021034	2	55	99.01	0.36	PASS	Meets quality criteria	37	53	34	4
+GCF_058409225.1	9579	Enterobacter cloacae	SAMN60395605	PRJNA1477309	ASM5840922v1	Complete Genome	current	2026-06-25	5009332	2	55	99.33	0.36	PASS	Meets quality criteria	37	52	34	4
+GCF_058409265.1	9553	Enterobacter cloacae	SAMN60395604	PRJNA1477309	ASM5840926v1	Complete Genome	current	2026-06-25	5090644	2	55	99.19	1.83	PASS	Meets quality criteria	12	16	10	4
+GCF_059429675.1	AMC14072	Enterobacter cloacae	SAMN60998675	PRJNA1479868	ASM5942967v1	Complete Genome	current	2026-07-15	5040895	1	55	98.93	0.88	PASS	Meets quality criteria	36	50	33	4
+GCF_059637555.1	ECC-027	Enterobacter cloacae	SAMN52940433	PRJNA1354189	ASM5963755v1	Complete Genome	current	2026-07-27	5207096	8	54.5	96.17	0.96	PASS	Meets quality criteria	26	37	23	4
+GCF_059685515.1	EC202314	Enterobacter cloacae	SAMN54727914	PRJNA1404914	ASM5968551v1	Complete Genome	current	2026-07-29	5200622	5	54.5	98.99	1.53	PASS	Meets quality criteria	22	27	20	4
+GCF_059815285.1	ENT_18_full	Enterobacter cloacae	SAMN61179607	PRJNA1483367	ASM5981528v1	Complete Genome	current	2026-08-05	5474600	3	54	98.5	1.53	PASS	Meets quality criteria	44	60	40	4
+GCF_062004067.1	LYG_2_2AN	Enterobacter cloacae	SAMN62524613	PRJNA1514881	ASM62004067v1	Complete Genome	current	2026-09-28	5203942	4	55	99.18	0.9	PASS	Meets quality criteria	24	32	22	4
+GCF_988229305.1	AF117-21-104_contig_1_np1	Enterobacter cloacae	SAMEA123409304	PRJEB124963	AF117-21-104_contig_1_np1	Complete Genome	current	2026-09-04	4790626	1	55	97.36	0.49	PASS	Meets quality criteria	23	29	21	4
+GCF_023023085.1	12961-yvys	Enterobacter cloacae subsp. cloacae	SAMN21379556	PRJNA762162	ASM2302308v1	Complete Genome	current	2022-04-18	4843865	3	55	97.19	1.16	PASS	Meets quality criteria	23	29	21	4
+GCF_030406505.2	Ecc8276_LB-HALD	Enterobacter cloacae subsp. cloacae	SAMN35795218	PRJNA985272	ASM3040650v2	Complete Genome	current	2023-08-03	5049347	2	55	99.48	0.74	PASS	Meets quality criteria	21	26	19	4
+GCF_047119245.1	ATCC 13047	Enterobacter cloacae subsp. cloacae	SAMN36376123	PRJNA992890	Ecl_13047_lr_galaxy	Complete Genome	current	2025-01-24	5553166	3	54.5	99.24	0.44	PASS	Meets quality criteria	24	34	22	4
+GCF_055900605.2	11A1213CRGN097B	Enterobacter cloacae subsp. cloacae	SAMN34137826	PRJNA855907	ASM5590060v2	Complete Genome	current	2026-03-15	5089769	2	55	99.09	1.06	PASS	Meets quality criteria	29	43	26	4
+GCF_058448555.1	CG2	Enterobacter cloacae subsp. cloacae	SAMN47628855	PRJNA1244537	ASM5844855v1	Complete Genome	current	2026-06-26	5127286	8	55	96.42	0.75	PASS	Meets quality criteria	25	36	23	4
+GCF_058448705.1	CG5	Enterobacter cloacae subsp. cloacae	SAMN47628858	PRJNA1244537	ASM5844870v1	Complete Genome	current	2026-06-26	5128192	9	55	96.23	0.75	PASS	Meets quality criteria	25	36	23	4
+GCF_000025565.1	ATCC 13047	Enterobacter cloacae subsp. cloacae ATCC 13047	SAMN02603901	PRJNA45793	ASM2556v1	Complete Genome	current	2010-04-23	5598796	3	54.5	99.06	0.44	PASS	Meets quality criteria	24	34	22	4
+GCF_043972705.1	ECC-068	Enterobacter cloacae subsp. dissolvens	SAMN39551827	PRJNA1067818	ASM4397270v1	Complete Genome	current	2024-10-28	5252967	2	55	99.33	0.87	PASS	Meets quality criteria	5	7	4	3
+GCF_058355435.1	456	Enterobacter cloacae subsp. dissolvens	SAMN60395467	PRJNA1477309	ASM5835543v1	Complete Genome	current	2026-06-23	5088602	1	55	99	0.75	PASS	Meets quality criteria	5	8	4	3
+GCF_988234435.1	AM16-28	Enterobacter cloacae subsp. dissolvens	SAMEA123409745	PRJEB124963	AM16-28	Complete Genome	current	2026-09-05	5178661	3	55	99.15	0.59	PASS	Meets quality criteria	7	10	6	3
+GCF_000235765.1	SDM	Enterobacter cloacae subsp. dissolvens SDM	SAMN02603521	PRJNA74737	ASM23576v3	Complete Genome	current	2012-06-20	4968248	1	55	99.2	0.66	PASS	Meets quality criteria	8	11	7	3
