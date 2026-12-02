@@ -23,16 +23,16 @@ A cél megfelelő minőségű és genetikai változatosságot képviselő refere
 
 A kromoszómaosztály kialakításához hét baktériumcsoport genomjait tervezzük feldolgozni. A tervezett mintaszám baktériumcsoportonként 10 genom.
 
-| Baktériumcsoport | Tervezett genomok száma | Állapot |
+| Baktériumcsoport | Tervezett genomok száma |
 |---|---:|---|
-| Escherichia coli | 10 | Előzetes kiválasztás elkészült |
-| Enterococcus faecium | 10 | Tervezés alatt |
-| Staphylococcus aureus | 10 | Tervezés alatt |
-| Klebsiella pneumoniae | 10 | Tervezés alatt |
-| Acinetobacter baumannii | 10 | Tervezés alatt |
-| Pseudomonas aeruginosa | 10 | Tervezés alatt |
-| Enterobacter spp. | 10 | Tervezés alatt |
-| **Összesen** | **70** | |
+| Escherichia coli | 10 |
+| Enterococcus faecium | 10 |
+| Staphylococcus aureus | 10 | 
+| Klebsiella pneumoniae | 10 | 
+| Acinetobacter baumannii | 10 | 
+| Pseudomonas aeruginosa | 10 | 
+| Enterobacter spp. | 10 | 
+| **Összesen** | **70** | 
 
 ## 4. Plazmidok
 
