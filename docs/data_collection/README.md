@@ -25,14 +25,14 @@ A kromoszómaosztály kialakításához hét baktériumcsoport genomjait tervezz
 
 | Baktériumcsoport | Tervezett genomok száma |
 |---|---:|---|
-| Escherichia coli | 10 |
-| Enterococcus faecium | 10 |
-| Staphylococcus aureus | 10 | 
-| Klebsiella pneumoniae | 10 | 
-| Acinetobacter baumannii | 10 | 
-| Pseudomonas aeruginosa | 10 | 
-| Enterobacter spp. | 10 | 
-| **Összesen** | **70** | 
+| Escherichia coli | 10 
+| Enterococcus faecium | 10 
+| Staphylococcus aureus | 10 
+| Klebsiella pneumoniae | 10 
+| Acinetobacter baumannii | 10 
+| Pseudomonas aeruginosa | 10 
+| Enterobacter spp. | 10 
+| **Összesen** | **70** 
 
 ## 4. Plazmidok
 
