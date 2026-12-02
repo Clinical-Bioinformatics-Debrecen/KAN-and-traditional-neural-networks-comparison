@@ -260,15 +260,3 @@ Eredményfájlok:
 | `plot_ani_heatmap.py` | ANI-hőtérkép készítése |
 | `cluster_ani.py` | Hierarchikus klaszterezés |
 | `select_representative_genomes.py` | Reprezentáns genomok kiválasztása |
-
-## 9. Következő lépések
-
-A hét kórokozó reprezentáns genomjainak kiválasztását követően a következő munkafázis a szekvenciák további feldolgozása.
-
-A tervezett lépések:
-
-- Kromoszómaszekvenciák fragmentálása.
-- K-mer alapú szekvenciareprezentáció kialakítása.
-- A tanító, validációs és tesztadatbázisok összeállítása.
-- A KAN és a hagyományos MLP neurális hálók tanítása.
-- A modellek teljesítményének összehasonlítása genomikai szekvenciaosztályozási feladatban.
