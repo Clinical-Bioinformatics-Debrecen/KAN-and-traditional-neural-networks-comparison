@@ -1,13 +1,7 @@
 
 # Staphylococcus aureus – Genomadatok gyűjtése és kiválasztása
 
-## 1. Áttekintés
-
-Ez a dokumentum a *Staphylococcus aureus* genomadatainak gyűjtését, a kromoszómaszekvenciák elkülönítését, a genomok minőségi ellenőrzését, a genetikai hasonlóság vizsgálatát és a reprezentatív genomok kiválasztását mutatja be.
-
-A cél 100 genomassembly feldolgozása és 10 megfelelő minőségű, genetikailag változatos reprezentáns genom előzetes kiválasztása volt.
-
-## 2. Adatforrás és genomjelöltek kiválasztása
+## 1. Adatforrás és genomjelöltek kiválasztása
 
 Az adatokat az NCBI RefSeq adatbázisból gyűjtöttük az NCBI Datasets segítségével.
 
@@ -25,7 +19,7 @@ Fő fájl:
 
 `data/metadata/saureus_candidates_100.tsv`
 
-## 3. Genomok letöltése és a kromoszómák elkülönítése
+## 2. Genomok letöltése és a kromoszómák elkülönítése
 
 Az assemblyk letöltését és a kromoszómaszekvenciák elkülönítését Python-programmal végeztük.
 
@@ -35,7 +29,7 @@ Alkalmazott program:
 
 `scripts/download/download_and_extract_chromosomes.py`
 
-## 4. Genetikai hasonlóság vizsgálata – FastANI
+## 3. Genetikai hasonlóság vizsgálata – FastANI
 
 A genomok közötti genetikai hasonlóságot FastANI segítségével vizsgáltuk.
 
@@ -73,7 +67,7 @@ A magas hasonlóságú genomok előzetes azonosítására az alábbi feltételek
 - ANI legalább 99,9% mindkét összehasonlítási irányban;
 - minimális kölcsönös fragmentumlefedettség legalább 95%.
 
-## 5. ANI-alapú klaszterezés
+## 4. ANI-alapú klaszterezés
 
 A páronkénti ANI-értékekből genetikai távolságmátrixot készítettünk:
 
@@ -100,7 +94,7 @@ Főbb eredményfájlok:
 - `results/figures/saureus_ani_matrix.tsv`
 - `results/metrics/saureus_cluster_assignments.tsv`
 
-## 6. Genomminőségi ellenőrzés
+## 5. Genomminőségi ellenőrzés
 
 A genomok minőségét az NCBI metaadatokban elérhető CheckM completeness és contamination értékek alapján vizsgáltuk.
 
@@ -128,7 +122,7 @@ Mindkét genom a megengedettnél magasabb contamination értéket mutatott.
 
 A további reprezentáns-kiválasztás alapját a 98 megfelelő minőségű genom képezte.
 
-## 7. Tíz reprezentatív genom előzetes kiválasztása
+## 6. Tíz reprezentatív genom előzetes kiválasztása
 
 A megfelelő minőségű genomok közül Greedy Farthest-First Selection algoritmussal választottunk tíz reprezentáns genomot.
 
@@ -167,7 +161,7 @@ Az előzetes kiválasztás eredményei:
 - `results/metrics/saureus_representative_10_provisional.tsv`
 - `results/metrics/saureus_selected_10.txt`
 
-## 8. A feldolgozás során használt Python-programok
+## 7. A feldolgozás során használt Python-programok
 
 | Program | Feladat |
 |---|---|
@@ -177,9 +171,3 @@ Az előzetes kiválasztás eredményei:
 | `cluster_ani.py` | Hierarchikus klaszterezés |
 | `plot_ani_heatmap.py` | ANI-hőtérkép készítése |
 | `select_representative_genomes.py` | Reprezentáns genomok kiválasztása |
-
-## 9. Következő lépések
-
-A következő baktériumcsoportok feldolgozása ugyanezen módszertani folyamat alapján történik.
-
-A későbbi lépések közé tartozik a kromoszóma- és plazmidszekvenciák feldolgozása, a szekvenciafragmentálás, a k-mer alapú reprezentáció, majd a train/validation/test adathalmazok kialakítása és a KAN, illetve MLP modellek összehasonlítása.
