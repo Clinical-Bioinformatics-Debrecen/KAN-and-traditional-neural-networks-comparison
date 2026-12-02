@@ -194,9 +194,3 @@ Az előzetes kiválasztás eredményei:
 | `cluster_ani.py` | Hierarchikus klaszterezés |
 | `plot_ani_heatmap.py` | ANI-hőtérkép készítése |
 | `select_representative_genomes.py` | Reprezentáns genomok előzetes kiválasztása |
-
-## 8. Következő lépések
-
-A következő baktériumcsoport feldolgozása ugyanezen módszertani folyamat alapján történik.
-
-A későbbi lépések közé tartozik a szekvenciafragmentálás, a k-mer alapú reprezentáció, a train/validation/test adathalmazok kialakítása, valamint a KAN és MLP modellek tanítása és összehasonlítása.
