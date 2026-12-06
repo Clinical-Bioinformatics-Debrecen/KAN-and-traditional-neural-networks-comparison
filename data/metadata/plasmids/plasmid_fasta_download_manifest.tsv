@@ -1,0 +1,71 @@
+HOST_SPECIES	NUCCORE_ACC	EXPECTED_LENGTH	FASTA_LENGTH	LENGTH_MATCH	FASTA_HEADER
+Escherichia coli (562)	NZ_CP069574.1	3360	3360	YES	NZ_CP069574.1 Escherichia coli strain FDAARGOS_1250 plasmid unnamed4, complete sequence
+Escherichia coli (562)	NZ_CP024853.1	35812	35812	YES	NZ_CP024853.1 Escherichia coli strain AR_0006 plasmid tig00000176, complete sequence
+Escherichia coli (562)	NZ_AP023238.1	93649	93649	YES	NZ_AP023238.1 Escherichia coli strain F070 plasmid pF070-NDM5, complete sequence
+Escherichia coli (562)	NZ_CP021289.1	147172	147172	YES	NZ_CP021289.1 Escherichia coli strain PA45B plasmid pPA45B, complete sequence
+Escherichia coli (562)	NZ_CP062741.1	3306	3306	YES	NZ_CP062741.1 Escherichia coli O157:H7 strain Z1723 plasmid pZ1723-2, complete sequence
+Escherichia coli (562)	NZ_CP043208.1	64997	64997	YES	NZ_CP043208.1 Escherichia coli O16:H48 strain PG20180053 plasmid pET1.1-IncH, complete sequence
+Escherichia coli (562)	CP098948.1	145909	145909	YES	CP098948.1 Escherichia coli strain RHB47-C06 plasmid unnamed1, complete sequence
+Escherichia coli (562)	NZ_CP062773.1	3306	3306	YES	NZ_CP062773.1 Escherichia coli O157:H7 strain Z570 plasmid pZ570-2, complete sequence
+Escherichia coli (562)	NZ_CP015071.1	69471	69471	YES	NZ_CP015071.1 Escherichia coli strain Ecol_743 plasmid pEC743_OXA48, complete sequence
+Escherichia coli (562)	CP057369.1	151320	151320	YES	CP057369.1 Escherichia coli strain RHB28-C19 plasmid pRHB28-C19_2, complete sequence
+Enterococcus faecium (1352)	NZ_CP083926.1	3200	3200	YES	NZ_CP083926.1 Enterococcus faecium isolate V1164 plasmid pV1164-6, complete sequence
+Enterococcus faecium (1352)	NZ_LR135336.1	9529	9529	YES	NZ_LR135336.1 Enterococcus faecium isolate E7471 plasmid 6
+Enterococcus faecium (1352)	NZ_CP020486.1	49542	49542	YES	NZ_CP020486.1 Enterococcus faecium strain CFSAN059070 plasmid unnamed2, complete sequence
+Enterococcus faecium (1352)	NZ_CP023790.1	199068	199068	YES	NZ_CP023790.1 Enterococcus faecium strain Efaecium_ER04462.3A plasmid pER04462.3A.1, complete sequence
+Enterococcus faecium (1352)	NZ_LR135434.1	3305	3305	YES	NZ_LR135434.1 Enterococcus faecium isolate E8927 plasmid 7
+Enterococcus faecium (1352)	CP131102.1	32322	32322	YES	CP131102.1 Enterococcus faecium strain F0019EM0024 plasmid unnamed, complete sequence
+Enterococcus faecium (1352)	NZ_CP023800.1	202540	202540	YES	NZ_CP023800.1 Enterococcus faecium strain Efaecium_ER04526.5A plasmid pER04526.5A.1, complete sequence
+Enterococcus faecium (1352)	NC_010290.1	3175	3175	YES	NC_010290.1 Enterococcus faecium plasmid pJS33, complete sequence
+Enterococcus faecium (1352)	CP131082.1	32088	32088	YES	CP131082.1 Enterococcus faecium strain E0019EM0059 plasmid unnamed, complete sequence
+Enterococcus faecium (1352)	NZ_CP094231.1	181403	181403	YES	NZ_CP094231.1 Enterococcus faecium strain NY13320 plasmid pNY13320-1, complete sequence
+Staphylococcus aureus (1280)	NZ_KR870311.1	2598	2598	YES	NZ_KR870311.1 Staphylococcus aureus strain SA0406 plasmid pHSSA0406, complete sequence
+Staphylococcus aureus (1280)	NZ_CP012975.1	17307	17307	YES	NZ_CP012975.1 Staphylococcus aureus strain ST20130943 plasmid pST20130943, complete sequence
+Staphylococcus aureus (1280)	NZ_CP014370.1	27068	27068	YES	NZ_CP014370.1 Staphylococcus aureus strain USA300-SUR3 plasmid pUSA04-1-SUR3, complete sequence
+Staphylococcus aureus (1280)	NZ_CP077891.1	39879	39879	YES	NZ_CP077891.1 Staphylococcus aureus strain 333 plasmid unnamed1
+Staphylococcus aureus (1280)	NZ_AB983195.1	2908	2908	YES	NZ_AB983195.1 Staphylococcus aureus strain OC3 plasmid pOC3, complete sequence
+Staphylococcus aureus (1280)	NZ_CP092566.1	24653	24653	YES	NZ_CP092566.1 Staphylococcus aureus strain MRSA-WC061 plasmid unnamed, complete sequence
+Staphylococcus aureus (1280)	NZ_CP095110.1	39554	39554	YES	NZ_CP095110.1 Staphylococcus aureus strain IVB6171 plasmid unnamed1, complete sequence
+Staphylococcus aureus (1280)	NZ_CP119346.1	2991	2991	YES	NZ_CP119346.1 Staphylococcus aureus strain N29CSA11 plasmid unnamed1, complete sequence
+Staphylococcus aureus (1280)	NZ_CP092568.1	24652	24652	YES	NZ_CP092568.1 Staphylococcus aureus strain MRSA-WC000 plasmid unnamed, complete sequence
+Staphylococcus aureus (1280)	NZ_KY436025.1	39367	39367	YES	NZ_KY436025.1 Staphylococcus aureus strain NRL 08/797 plasmid pETB797, complete sequence
+Klebsiella pneumoniae (573)	NZ_CP065836.1	4165	4165	YES	NZ_CP065836.1 Klebsiella pneumoniae strain KpC5 plasmid p3, complete sequence
+Klebsiella pneumoniae (573)	NC_019161.1	42447	42447	YES	NC_019161.1 Klebsiella pneumoniae plasmid pKPC-NY79, complete sequence
+Klebsiella pneumoniae (573)	NZ_CP095558.1	114673	114673	YES	NZ_CP095558.1 Klebsiella pneumoniae strain BA11088 plasmid pIncFIBpQil_IncFIIK, complete sequence
+Klebsiella pneumoniae (573)	NZ_AP024569.1	220075	220075	YES	NZ_AP024569.1 Klebsiella pneumoniae strain KpWEA1 plasmid P1, complete sequence
+Klebsiella pneumoniae (573)	OW635555.1	4167	4167	YES	OW635555.1 Klebsiella pneumoniae isolate 392 genome assembly, plasmid: P5
+Klebsiella pneumoniae (573)	NZ_OQ821151.1	72241	72241	YES	NZ_OQ821151.1 Klebsiella pneumoniae strain 24A18CPO033B plasmid p24A18033B_A_KPC, complete sequence
+Klebsiella pneumoniae (573)	OW969773.1	223830	223830	YES	OW969773.1 Klebsiella pneumoniae isolate 147 genome assembly, plasmid: P1
+Klebsiella pneumoniae (573)	OW849411.1	4167	4167	YES	OW849411.1 Klebsiella pneumoniae isolate 147 genome assembly, plasmid: P3
+Klebsiella pneumoniae (573)	CP097405.1	75109	75109	YES	CP097405.1 Klebsiella pneumoniae strain KPN094 plasmid pKPN94_2, complete sequence
+Klebsiella pneumoniae (573)	NZ_CP055211.1	223722	223722	YES	NZ_CP055211.1 Klebsiella pneumoniae strain STEFF_2 plasmid unnamed1, complete sequence
+Acinetobacter baumannii (470)	NZ_CP072274.1	5679	5679	YES	NZ_CP072274.1 Acinetobacter baumannii strain KSK6 plasmid p4KSK6, complete sequence
+Acinetobacter baumannii (470)	NZ_CP043454.1	10879	10879	YES	NZ_CP043454.1 Acinetobacter baumannii strain 18WIARLN0035 plasmid unnamed2, complete sequence
+Acinetobacter baumannii (470)	NZ_CP096733.1	71479	71479	YES	NZ_CP096733.1 Acinetobacter baumannii strain 5689 plasmid p5689_2, complete sequence
+Acinetobacter baumannii (470)	NZ_CP096723.1	112157	112157	YES	NZ_CP096723.1 Acinetobacter baumannii strain 5736 plasmid p5736, complete sequence
+Acinetobacter baumannii (470)	NZ_CP042561.1	5234	5234	YES	NZ_CP042561.1 Acinetobacter baumannii strain E47 plasmid pE47_005, complete sequence
+Acinetobacter baumannii (470)	NZ_CP107602.1	19667	19667	YES	NZ_CP107602.1 Acinetobacter baumannii strain 1326589 plasmid unnamed1, complete sequence
+Acinetobacter baumannii (470)	NZ_CP076741.1	112148	112148	YES	NZ_CP076741.1 Acinetobacter baumannii strain X4-584 plasmid unnamed2, complete sequence
+Acinetobacter baumannii (470)	NZ_CP050423.1	5679	5679	YES	NZ_CP050423.1 Acinetobacter baumannii strain VB2200 plasmid pVB2200_2, complete sequence
+Acinetobacter baumannii (470)	NZ_CP107604.1	19662	19662	YES	NZ_CP107604.1 Acinetobacter baumannii strain 1326595 plasmid unnamed1, complete sequence
+Acinetobacter baumannii (470)	NZ_CP096697.1	112156	112156	YES	NZ_CP096697.1 Acinetobacter baumannii strain 5771 plasmid p5771, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP152077.1	3179	3179	YES	NZ_CP152077.1 Pseudomonas aeruginosa strain NCTR 501 plasmid pPsRE-2, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP124639.1	36824	36824	YES	NZ_CP124639.1 Pseudomonas aeruginosa strain 2021CK-01158 plasmid unnamed1, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP096940.1	77056	77056	YES	NZ_CP096940.1 Pseudomonas aeruginosa strain NY5520 plasmid pNY5520-NR, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP096928.1	416743	416743	YES	NZ_CP096928.1 Pseudomonas aeruginosa strain NY5506 plasmid pNY5506-SIM, complete sequence
+Pseudomonas aeruginosa (287)	CP124645.1	5808	5808	YES	CP124645.1 Pseudomonas aeruginosa strain 2021CK-01197 plasmid unnamed2
+Pseudomonas aeruginosa (287)	NZ_CP064398.1	49370	49370	YES	NZ_CP064398.1 Pseudomonas aeruginosa strain SRRSH1002 plasmid pSRRSH1002-KPC, complete sequence
+Pseudomonas aeruginosa (287)	NZ_OR652289.1	421855	421855	YES	NZ_OR652289.1 Pseudomonas aeruginosa strain XM8 plasmid pXM8-2, complete sequence
+Pseudomonas aeruginosa (287)	NC_022345.1	7995	7995	YES	NC_022345.1 Pseudomonas aeruginosa plasmid pPA-2, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP078005.1	64631	64631	YES	NZ_CP078005.1 Pseudomonas aeruginosa strain QZPH16 plasmid pQZPH16-KPC, complete sequence
+Pseudomonas aeruginosa (287)	NZ_CP104591.1	462066	462066	YES	NZ_CP104591.1 Pseudomonas aeruginosa strain WTJH36 plasmid pWTJH36, complete sequence
+Enterobacter cloacae (550)	OW849081.1	3223	3223	YES	OW849081.1 Enterobacter cloacae isolate 96 genome assembly, plasmid: P4
+Enterobacter cloacae (550)	NZ_CP135479.1	36674	36674	YES	NZ_CP135479.1 Enterobacter cloacae strain isolateF plasmid pIsolateF_D, complete sequence
+Enterobacter cloacae (550)	NZ_KP868646.1	88214	88214	YES	NZ_KP868646.1 Enterobacter cloacae strain WCHECl-14653 plasmid pKPC2-EC14653, complete sequence
+Enterobacter cloacae (550)	NZ_LC556210.1	218194	218194	YES	NZ_LC556210.1 Enterobacter cloacae strain CC23 plasmid pCC23, complete sequence
+Enterobacter cloacae (550)	OW849521.1	3200	3200	YES	OW849521.1 Enterobacter cloacae isolate 182 genome assembly, plasmid: P5
+Enterobacter cloacae (550)	NZ_MF062700.1	60206	60206	YES	NZ_MF062700.1 Enterobacter cloacae strain T5282 plasmid pT5282-CTXM, complete sequence
+Enterobacter cloacae (550)	OW849370.1	265136	265136	YES	OW849370.1 Enterobacter cloacae isolate 171 genome assembly, plasmid: P1
+Enterobacter cloacae (550)	AP022137.1	2644	2644	YES	AP022137.1 Enterobacter cloacae plasmid pWP5-S18-ESBL-01_4 DNA, complete genome, strain: WP5-S18-ESBL-01
+Enterobacter cloacae (550)	NZ_MN061454.1	53023	53023	YES	NZ_MN061454.1 Enterobacter cloacae strain EC-14-60 plasmid pECL-14-60-NDM-1, complete sequence
+Enterobacter cloacae (550)	NZ_MN937241.1	278517	278517	YES	NZ_MN937241.1 Enterobacter cloacae strain BSI034 plasmid pBSI034-MCR9, complete sequence
