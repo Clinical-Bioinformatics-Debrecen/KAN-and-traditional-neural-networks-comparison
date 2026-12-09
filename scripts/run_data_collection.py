@@ -133,8 +133,21 @@ def chromosome_download_complete(slug: str) -> bool:
 def phage_download_complete() -> bool:
     manifest = ROOT / "data/metadata/phages/phage_download_manifest.tsv"
     fasta_dir = ROOT / "data/raw/phages/fasta"
-    return manifest.is_file() and fasta_dir.is_dir() and len(list(fasta_dir.glob("*.fasta"))) >= 70
 
+    if (
+        not manifest.is_file()
+        or manifest.stat().st_size == 0
+        or not fasta_dir.is_dir()
+    ):
+        return False
+
+    valid_fastas = [
+        path
+        for path in fasta_dir.glob("*.fasta")
+        if path.is_file() and path.stat().st_size > 0
+    ]
+
+    return len(valid_fastas) >= 70
 
 def build_steps() -> list[Step]:
     steps: list[Step] = []
