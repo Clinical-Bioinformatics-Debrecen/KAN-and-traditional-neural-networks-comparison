@@ -77,3 +77,13 @@ A referencia-adatbázisok kialakítása után:
 - tanító-, validációs- és teszthalmaz létrehozása;
 - a genomok közötti adatátfedés és data leakage elkerülése;
 - gépi tanulási modellek tanítása és értékelése.
+
+
+## Központi adatgyűjtési workflow
+
+A teljes adatgyűjtési folyamat automatizált futtatását,
+ellenőrzését és hiba utáni folytatását a központi workflow kezeli.
+
+Részletes leírás: [Központi workflow dokumentáció](data_collection_workflow_documentation.md)
+
+Futtató script: [`scripts/run_data_collection.py`](../../scripts/run_data_collection.py)
