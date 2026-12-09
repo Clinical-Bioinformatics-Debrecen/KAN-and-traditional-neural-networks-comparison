@@ -471,6 +471,8 @@ class GenomePipeline:
             self.summary_file
         )
 
+        return failed
+
     def save_summary(self, summary):
 
         self.summary_file.parent.mkdir(
@@ -604,7 +606,14 @@ def main():
         summary_file
     )
 
-    pipeline.run()
+    failed = pipeline.run()
+
+    if failed:
+        logging.error(
+            "Pipeline completed with %d failed assembly(ies).",
+            failed
+        )
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
