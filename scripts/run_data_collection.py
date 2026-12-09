@@ -171,7 +171,7 @@ def build_steps() -> list[Step]:
         title="Combine the 70 selected chromosome sequences",
         script=p("scripts/download/combine_selected_chromosomes.py"),
         args=(),
-        inputs=tuple(p(f"results/metrics/{slug}_selected_10.txt") for slug in SPECIES),
+        inputs=tuple(p(f"results/metrics/{slug}_representative_10_provisional.tsv") for slug in SPECIES),
         outputs=(
             p("data/processed/chromosomes/chromosomes_70.fasta"),
             p("data/metadata/chromosomes/chromosomes_70_manifest.tsv"),

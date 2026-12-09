@@ -64,12 +64,30 @@ A `--force` minden, a megadott kezdőlépéstől következő lépés újbóli v�
 
 ### A workflow fő lépései
 
-1. **Kromoszómák:** a hét célfaj assembly-hozzáférési listája alapján az NCBI Datasets CLI letölti az assemblyket, majd a script kinyeri a kromoszómákat. A kiválasztott assemblyk kromoszóma-FASTA állományait a `results/metrics/{species}_selected_10.txt` fájlok alapján egyesíti a `combine_selected_chromosomes.py`. Kimenetek: `data/processed/chromosomes/chromosomes_70.fasta` és `data/metadata/chromosomes/chromosomes_70_manifest.tsv`.
+1. **Kromoszómák:** a hét célfaj assembly-hozzáférési listája alapján az NCBI Datasets CLI letölti az assemblyket, majd a script kinyeri a kromoszómákat. A kiválasztott assemblyk kromoszóma-FASTA állományait a `results/metrics/{species}_representative_10_provisional.tsv` fájlok alapján egyesíti a `combine_selected_chromosomes.py`. Kimenetek: `data/processed/chromosomes/chromosomes_70.fasta` és `data/metadata/chromosomes/chromosomes_70_manifest.tsv`.
 2. **Plazmidok:** a `data/metadata/plasmids/plasmid_representatives_10_provisional.tsv` állományban szereplő 70 reprezentáns szekvenciát az NCBI EFetch szolgáltatásból tölti le, és a PLSDB-ben megadott hosszúságokkal ellenőrzi. Kimenetek: `data/processed/plasmids/plasmids_70.fasta` és `data/metadata/plasmids/plasmid_fasta_download_manifest.tsv`.
 3. **Fágjelöltek előkészítése:** a PhageScope metaadatok szűrése a hét célfajra, deduplikálás, több célgazdához rendelt azonosítók elkülönítése, majd fajonként legfeljebb tíz reprezentáns kiválasztása.
 4. **vOTU-kapcsolás és letöltési manifest:** a kiválasztott reprezentánsokat a `phagescope_votu_members.tsv.gz` táblázathoz kapcsolja. A `prepare_phage_download_manifest.py` a `phage_representatives_votu_mapping.tsv` állományból készíti a 70 egyedi fágot tartalmazó `phage_download_manifest.tsv` fájlt. A vOTU-kapcsolás több forrássort is megőrizhet ugyanahhoz az accessionhöz; a manifestben az egyedi fágazonosítók egy sorban, az egyedi források pontosvesszővel elválasztva szerepelnek. A `--check` mód újraírás nélkül összehasonlítja az előállítható és a meglévő manifestet.
 5. **Fág-FASTA-k letöltése és egyesítése:** a fágletöltő a manifest alapján egyedi FASTA-fájlokat helyez el a `data/raw/phages/fasta/` könyvtárban. A `scripts/download/combine_selected_phages.py` ezután minden manifestrekordhoz megkeresi a megfelelő egyedi FASTA-fájlt, ellenőrzi az egyetlen szekvenciarekord meglétét, az accessiont, a nukleotidszekvencia karaktereit és a manifestben szereplő szekvenciahosszt. A validált szekvenciákat a manifest sorrendjében fűzi össze a `data/processed/phages/phages_70.fasta` állományba. A `--check` mód nem módosít fájlokat: a 70 egyedi FASTA-t a manifesttel, valamint a már meglévő kombinált FASTA-t a forrásfájlok szekvenciáival hasonlítja össze.
 6. **Közös metadata:** a `prepare_combined_metadata.py` ellenőrzi, hogy mindhárom adatosztályból 70 FASTA-rekord áll rendelkezésre, majd betölti a három manifestet és a fágok vOTU-hozzárendeléseit. Ellenőrzi a 210 mintaazonosító egyediségét, és létrehozza a `data/metadata/combined_sequence_manifest.tsv` fájlt. Ez a lépés még nem készít train/test felosztást.
+
+### Külső adatfájlok és előzetes bemenetek
+
+A kromoszóma-letöltéshez a hét faj accession listája, az összefűzéshez pedig a hét `*_representative_10_provisional.tsv` fájl szükséges. A plazmidletöltés bemenete a `data/metadata/plasmids/plasmid_representatives_10_provisional.tsv`. Ezek verziókezelt projektbemenetek.
+
+A fágfeldolgozáshoz két külső PhageScope-adatfájl szükséges. Ezeket a repository nem tartalmazza, és a workflow nem tölti le automatikusan:
+
+- `data/raw/phages/all_phage_meta_data_v2.tsv`
+- `data/raw/phages/phagescope_votu_members.tsv.gz`
+
+A projektben ellenőrzött SHA-256 értékek:
+
+- `all_phage_meta_data_v2.tsv`: `af72a4d6eabbb886eaafcc1dd1b15509e3ac4e8097e5239a0d87584735920430`
+- `phagescope_votu_members.tsv.gz`: `ac82c4b72222a73a704e0c332455e2a122cd7a381a2332ca65f4ff0d3d3f6200`
+
+Az adatbázis hivatalos oldala: https://phagescope.deepomics.org/
+
+A hash-eltérés eltérő adatállományt vagy adatsnapshotot jelezhet, ezért reprodukcióhoz az ellenőrzött projektadatokat kell használni.
 
 ### Szükséges külső függőségek
 

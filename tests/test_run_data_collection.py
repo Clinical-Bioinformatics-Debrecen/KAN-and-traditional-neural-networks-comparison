@@ -136,6 +136,17 @@ class WorkflowDefinitionTests(WorkflowTestCase):
         ])
         self.assertEqual(len(ids), 18)
 
+    def test_chromosome_combine_uses_representative_tsv_inputs(self) -> None:
+        step = next(
+            step for step in workflow.build_steps()
+            if step.step_id == "chromosome-combine"
+        )
+        expected = tuple(
+            Path(f"results/metrics/{slug}_representative_10_provisional.tsv")
+            for slug in workflow.SPECIES
+        )
+        self.assertEqual(step.inputs, expected)
+
     def test_phage_downloader_resolves_repository_root_copy(self) -> None:
         path = self.root / "download_phages.py"
         path.write_text("# dummy\n", encoding="utf-8")
