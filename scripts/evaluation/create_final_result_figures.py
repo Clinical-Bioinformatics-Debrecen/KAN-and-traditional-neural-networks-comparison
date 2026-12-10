@@ -38,7 +38,7 @@ OVERALL_COLUMNS = [
     "best_epoch_validation", "test_samples", "test_chromosome",
     "test_plasmid", "test_phage", "accuracy", "balanced_accuracy",
     "macro_precision", "macro_recall", "macro_f1", "weighted_f1",
-    "Fmax_weighted_F1", "macro_roc_auc_ovr", "macro_average_precision",
+    "macro_roc_auc_ovr", "macro_average_precision",
 ]
 CLASS_COLUMNS = [
     "model", "k", "configuration", "class", "precision", "recall",
@@ -301,7 +301,7 @@ def main() -> int:
                 figures_dir / f"{model.lower()}_k{k}_confusion_matrix.png",
             )
 
-    # Notes to prevent over-interpretation of Fmax naming and test-based selection.
+    # Notes to clarify weighted-F1 interpretation and test-based selection.
     notes = tables_dir / "README_interpretation_notes.txt"
     notes.write_text(
         "Final test result export notes\n"
@@ -311,10 +311,7 @@ def main() -> int:
         "   Other k-mer results are reported as descriptive comparisons, not as a basis for retuning or reselection.\n"
         "3. The test set contains equal support for the three classes (381 each). Therefore macro-F1 and\n"
         "   support-weighted F1 are mathematically identical for these test results.\n"
-        "4. The source file contains the field 'Fmax_weighted_F1'. This script preserves that source field name,\n"
-        "   but does not assert that it is the threshold-optimized Fmax used in every other context. Confirm\n"
-        "   the supervisor's intended definition before describing it as classical Fmax in the thesis.\n"
-        "5. No training, hyperparameter tuning, checkpoint selection, or changes to original result files occur.\n",
+        "4. The weighted_f1 field is support-weighted F1 computed from argmax predictions;\n"        "   it is not a threshold-optimized Fmax measure.\n"        "5. No training, hyperparameter tuning, checkpoint selection, or changes to original result files occur.\n",
         encoding="utf-8",
     )
 
