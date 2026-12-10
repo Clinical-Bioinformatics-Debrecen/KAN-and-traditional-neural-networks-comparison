@@ -1,8 +1,8 @@
 
 import csv
-import itertools
 from pathlib import Path
-from collections import defaultdict
+
+from plasmid_grouping import build_connected_components, summarize_component
 
 
 INPUT = Path(
@@ -64,66 +64,21 @@ def main():
             f"Várt 70 plazmid, kapott: {len(hosts)}"
         )
 
-    # Build similarity graph.
+    # Build connected components using the shared, tested implementation.
+    components, pair_lookup = build_connected_components(
+        hosts,
+        pairs,
+        distance_threshold=DISTANCE_THRESHOLD,
+        p_value_threshold=P_VALUE_THRESHOLD,
+    )
 
-    graph = {
-        accession: set()
-        for accession in hosts
-    }
-
-    accepted_edges = 0
-
-    for pair in pairs:
-
+    accepted_edges = sum(
+        1 for pair in pairs
         if (
             pair["distance"] <= DISTANCE_THRESHOLD
             and pair["pvalue"] <= P_VALUE_THRESHOLD
-        ):
-
-            a = pair["a"]
-            b = pair["b"]
-
-            graph[a].add(b)
-            graph[b].add(a)
-
-            accepted_edges += 1
-
-    # Find connected components.
-
-    visited = set()
-    components = []
-
-    for node in sorted(graph):
-
-        if node in visited:
-            continue
-
-        stack = [node]
-        visited.add(node)
-
-        component = []
-
-        while stack:
-
-            current = stack.pop()
-            component.append(current)
-
-            for neighbor in graph[current]:
-
-                if neighbor not in visited:
-
-                    visited.add(neighbor)
-                    stack.append(neighbor)
-
-        components.append(sorted(component))
-
-    components.sort(
-        key=lambda group: (-len(group), group[0])
+        )
     )
-
-    # Create cluster assignments.
-
-    output_rows = []
 
     print("=" * 70)
     print("PLAZMIDOK VÉGLEGES HASONLÓSÁGI CSOPORTOSÍTÁSA")
@@ -134,30 +89,17 @@ def main():
     print("Elfogadott kapcsolatok:", accepted_edges)
     print("Összes komponens:", len(components))
 
+    output_rows = []
+
     for index, group in enumerate(components, start=1):
 
         group_id = f"PLASMID_MASH_005_{index:03d}"
 
-        distances = []
-        complete = True
-
-        # Check all possible pairs within the component.
-
-        for a, b in itertools.combinations(group, 2):
-
-            key = tuple(sorted([a, b]))
-            pair = pair_lookup[key]
-
-            distances.append(pair["distance"])
-
-            if (
-                pair["distance"] > DISTANCE_THRESHOLD
-                or pair["pvalue"] > P_VALUE_THRESHOLD
-            ):
-                complete = False
-
-        maximum_distance = (
-            max(distances) if distances else 0.0
+        maximum_distance, complete = summarize_component(
+            group,
+            pair_lookup,
+            distance_threshold=DISTANCE_THRESHOLD,
+            p_value_threshold=P_VALUE_THRESHOLD,
         )
 
         species = sorted({

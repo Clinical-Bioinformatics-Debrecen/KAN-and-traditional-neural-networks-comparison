@@ -53,6 +53,30 @@ def read_tsv(path):
         return list(reader), reader.fieldnames or []
 
 
+def validate_group_split_integrity(rows):
+    """Ensure each genetic group occurs in only one modeling split."""
+    group_splits = defaultdict(set)
+
+    for row in rows:
+        if row["split"] == "excluded_duplicate":
+            continue
+
+        key = (row["class"], row["group_id"])
+        group_splits[key].add(row["split"])
+
+    split_groups = [
+        key for key, values in group_splits.items()
+        if len(values) > 1
+    ]
+
+    if split_groups:
+        raise ValueError(
+            f"Genetikai csoportok megosztása történt: {split_groups}"
+        )
+
+    return True
+
+
 def calculate_species_targets(species_counts, target_total):
     """
     Allocate test samples proportionally across host species.
@@ -275,6 +299,7 @@ def main():
 
     test_groups = set()
     targets_by_class = {}
+    seeds_by_class = {}
 
     classes = [
         "chromosome",
@@ -289,10 +314,13 @@ def main():
             if row["class"] == class_name
         ]
 
+        class_seed = RANDOM_SEED + class_index
+        seeds_by_class[class_name] = class_seed
+
         selected, species_targets, groups = (
             select_test_groups(
                 class_rows,
-                RANDOM_SEED + class_index
+                class_seed
             )
         )
 
@@ -328,7 +356,7 @@ def main():
                 else "train"
             )
 
-        new_row["split_seed"] = str(RANDOM_SEED)
+        new_row["split_seed"] = str(seeds_by_class[row["class"]])
         new_row["test_fraction"] = str(TEST_FRACTION)
 
         output_rows.append(new_row)
@@ -337,27 +365,7 @@ def main():
     # VALIDATION
     # ==================================================
 
-    group_splits = defaultdict(set)
-
-    for row in output_rows:
-
-        if row["split"] == "excluded_duplicate":
-            continue
-
-        group_splits[
-            (row["class"], row["group_id"])
-        ].add(row["split"])
-
-    split_groups = [
-        key for key, values in group_splits.items()
-        if len(values) > 1
-    ]
-
-    if split_groups:
-        raise ValueError(
-            f"Genetikai csoportok megosztása történt: "
-            f"{split_groups}"
-        )
+    validate_group_split_integrity(output_rows)
 
     split_counts = Counter(
         row["split"]
