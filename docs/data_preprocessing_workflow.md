@@ -1,218 +1,213 @@
-# Group-aware preprocessing workflow
+# Csoporttudatos előfeldolgozási munkafolyamat
 
-## 1. Purpose
+## 1. Cél
 
-This workflow creates a unified genetic group assignment manifest
-and a group-aware train/test split for three genomic sequence classes:
+Ez a munkafolyamat egységes genetikai csoport-hozzárendelési manifestet (jegyzéket), valamint csoporttudatos train/test felosztást hoz létre három genomi szekvenciaosztály számára:
 
-- Bacterial chromosomes
-- Plasmids
-- Bacteriophages
+- Bakteriális kromoszómák
+- Plazmidok
+- Bakteriofágok
 
-The central entry point is:
-
-`python scripts/run_group_aware_preprocessing.py`
-
-It executes four processing steps in a predefined order.
-
-## 2. Prerequisites
-
-Run all commands from the repository root.
-
-The workflow requires Python 3 and uses the Python standard library.
-
-The following input files must be available:
-
-| Input | Purpose |
-|---|---|
-| results/metrics/plasmids/plasmid_mash_pairs.tsv | Raw pairwise Mash comparisons |
-| data/metadata/plasmids/plasmid_fasta_download_manifest.tsv | Plasmid metadata |
-| data/metadata/combined_sequence_manifest.tsv | Combined sequence metadata |
-| data/metadata/phages/phage_representatives_votu_mapping.tsv | Phage vOTU mapping |
-| results/metrics/{species}_representative_10_provisional.tsv | Chromosome representatives |
-
-Seven bacterial species are included in the chromosome representative files.
-
-The raw Mash dataset contains 2,415 pairwise comparisons
-among 70 representative plasmids (70 choose 2).
-
-**Important:** The workflow uses the existing version-controlled
-Mash pairwise results. It does not regenerate the original Mash
-measurements or execute the Mash command-line program.
-
-## 3. Execution order
-
-### Step 1: Annotate pairwise Mash results
-
-Script:
-
-`scripts/evaluation/analyze_plasmid_mash.py`
-
-Inputs:
-- Raw pairwise Mash results
-- Plasmid FASTA download manifest
-
-Output:
-
-`results/metrics/plasmids/plasmid_mash_pairs_annotated.tsv`
-
-The script associates plasmid accessions with their host species.
-
-### Step 2: Create plasmid similarity groups
-
-Script:
-
-`scripts/evaluation/create_plasmid_groups.py`
-
-Shared implementation:
-
-`scripts/evaluation/plasmid_grouping.py`
-
-Input:
-
-`results/metrics/plasmids/plasmid_mash_pairs_annotated.tsv`
-
-Grouping criteria:
-- Mash distance <= 0.05
-- P-value <= 0.01
-
-The algorithm uses connected components of an undirected
-similarity graph.
-
-This allows transitive grouping: A and C can belong to
-the same component through B even if the direct A-C
-comparison does not meet the thresholds.
-
-The output also records whether all pairwise comparisons
-within a component satisfy both thresholds.
-
-Output:
-
-`results/metrics/plasmids/plasmid_mash_groups_005.tsv`
-
-Current dataset: 70 plasmids assigned to 54 components.
-
-
-### Step 3: Build the unified genetic group manifest
-
-Script:
-
-`scripts/evaluation/build_group_assignment_manifest.py`
-
-Inputs:
-- `data/metadata/combined_sequence_manifest.tsv`
-- Seven chromosome representative files in `results/metrics/`
-- `results/metrics/plasmids/plasmid_mash_groups_005.tsv`
-- `data/metadata/phages/phage_representatives_votu_mapping.tsv`
-
-The script assigns a genetic group to every sequence:
-
-| Sequence class | Grouping method |
-|---|---|
-| Chromosomes | ANI 99.5% clusters |
-| Plasmids | Mash connected components |
-| Bacteriophages | vOTU assignments |
-
-The resulting manifest contains 210 original records.
-It adds the following fields:
-
-- `group_id`: genetic group identifier
-- `group_method`: method used to assign the group
-- `include_in_modeling`: whether the record is included in modeling
-- `duplicate_of`: accession of the retained record for a known duplicate
-
-The previously identified duplicate plasmid pair is handled explicitly:
-`NZ_CP062773.1` is excluded from modeling and
-`NZ_CP062741.1` is retained.
-
-Output:
-
-`data/metadata/sequence_group_assignments.tsv`
-
-### Step 4: Create a group-aware train/test split
-
-Script:
-
-`scripts/evaluation/create_group_aware_train_test_split.py`
-
-Input:
-
-`data/metadata/sequence_group_assignments.tsv`
-
-The split is performed independently for each sequence class.
-All members of a genetic group are assigned to the same partition.
-The algorithm selects complete groups while targeting an 80:20
-train/test ratio and balancing the test set across host species.
-
-The random seeds are:
-
-| Sequence class | Random seed |
-|---|---:|
-| Chromosome | 42 |
-| Plasmid | 43 |
-| Phage | 44 |
-
-The output manifest adds:
-
-- `split`: train, test, or excluded_duplicate
-- `split_seed`: actual seed used for the sequence class
-- `test_fraction`: target test fraction (0.20)
-
-The script validates that no genetic group is shared between
-the train and test partitions.
-
-Output:
-
-`data/metadata/train_test_split_manifest.tsv`
-
-Current dataset results:
-- 167 training records
-- 42 test records
-- 1 excluded duplicate
-- 210 original records in total
-
-All genetic groups remain intact across the train/test split.
-
-
-## 4. Running the workflow
-
-Run commands from the repository root.
-
-List the workflow steps:
-
-    python scripts/run_group_aware_preprocessing.py --list-steps
-
-Check required input files:
-
-    python scripts/run_group_aware_preprocessing.py --check
-
-Execute the complete workflow:
+A munkafolyamat központi belépési pontja:
 
     python scripts/run_group_aware_preprocessing.py
 
-The runner executes the four steps in order and stops if a step
-fails or an expected output file is not created.
+A program négy feldolgozási lépést hajt végre, előre meghatározott sorrendben.
 
-## 5. Tests
+## 2. Előfeltételek
 
-Run the unit tests:
+Minden parancsot a repository gyökérkönyvtárából kell futtatni.
+
+A munkafolyamathoz Python 3 szükséges, és kizárólag a Python standard könyvtárát használja.
+
+A következő bemeneti fájloknak rendelkezésre kell állniuk:
+
+| Bemenet | Rendeltetés |
+|---|---|
+| `results/metrics/plasmids/plasmid_mash_pairs.tsv` | Nyers, páronkénti Mash-összehasonlítások |
+| `data/metadata/plasmids/plasmid_fasta_download_manifest.tsv` | Plazmid-metaadatok |
+| `data/metadata/combined_sequence_manifest.tsv` | Egyesített szekvenciametaadatok |
+| `data/metadata/phages/phage_representatives_votu_mapping.tsv` | Fágok vOTU-hozzárendelése |
+| `results/metrics/{species}_representative_10_provisional.tsv` | Kromoszóma-reprezentánsok |
+
+A kromoszóma-reprezentánsokat tartalmazó fájlok hét bakteriális faj adatait foglalják magukban.
+
+A nyers Mash-adatkészlet 70 reprezentáns plazmid közötti 2415 páronkénti összehasonlítást tartalmaz (70 választható két elemű kombinációja).
+
+**Fontos:** a munkafolyamat a már rendelkezésre álló, verziókövetett páronkénti Mash-eredményeket használja. Az eredeti Mash-méréseket nem generálja újra, és nem futtatja a Mash parancssori programot.
+
+## 3. A végrehajtás sorrendje
+
+### 1. lépés: A páronkénti Mash-eredmények annotálása
+
+Szkript:
+
+`scripts/evaluation/analyze_plasmid_mash.py`
+
+Bemenetek:
+- Nyers, páronkénti Mash-eredmények
+- Plazmid-FASTA letöltési manifest
+
+Kimenet:
+
+`results/metrics/plasmids/plasmid_mash_pairs_annotated.tsv`
+
+A szkript hozzárendeli a plazmid-azonosítókhoz (accession) a megfelelő gazdafajokat.
+
+### 2. lépés: Plazmid-hasonlósági csoportok létrehozása
+
+Szkript:
+
+`scripts/evaluation/create_plasmid_groups.py`
+
+Közös implementáció:
+
+`scripts/evaluation/plasmid_grouping.py`
+
+Bemenet:
+
+`results/metrics/plasmids/plasmid_mash_pairs_annotated.tsv`
+
+Csoportosítási kritériumok:
+- Mash-távolság <= 0.05
+- P-érték <= 0.01
+
+Az algoritmus egy irányítatlan hasonlósági gráf összefüggő komponenseit használja.
+
+Ez lehetővé teszi a tranzitív csoportosítást: A és C ugyanahhoz az összefüggő komponenshez tartozhat B-n keresztül akkor is, ha az A–C közvetlen összehasonlítás nem teljesíti a küszöbértékeket.
+
+A kimenet azt is rögzíti, hogy a komponensen belül minden páronkénti összehasonlítás teljesíti-e mindkét küszöbértéket.
+
+Kimenet:
+
+`results/metrics/plasmids/plasmid_mash_groups_005.tsv`
+
+A jelenlegi adatkészletben 70 plazmid 54 összefüggő komponenshez van hozzárendelve.
+
+### 3. lépés: Az egységes genetikai csoportosítási manifest létrehozása
+
+Szkript:
+
+`scripts/evaluation/build_group_assignment_manifest.py`
+
+Bemenetek:
+- `data/metadata/combined_sequence_manifest.tsv`
+- Hét kromoszóma-reprezentáns fájl a `results/metrics/` könyvtárban
+- `results/metrics/plasmids/plasmid_mash_groups_005.tsv`
+- `data/metadata/phages/phage_representatives_votu_mapping.tsv`
+
+A szkript minden szekvenciához genetikai csoportot rendel:
+
+| Szekvenciaosztály | Csoportosítási módszer |
+|---|---|
+| Kromoszómák | ANI 99.5%-os klaszterek |
+| Plazmidok | Mash-alapú összefüggő komponensek |
+| Bakteriofágok | vOTU-hozzárendelések |
+
+Az eredményül kapott manifest 210 eredeti rekordot tartalmaz.
+
+A következő mezőkkel egészíti ki az adatokat:
+
+- `group_id`: genetikai csoportazonosító
+- `group_method`: a csoport hozzárendeléséhez használt módszer
+- `include_in_modeling`: jelzi, hogy a rekord részt vesz-e a modellezésben
+- `duplicate_of`: ismert duplikátum esetén a megtartott rekord accession azonosítója
+
+A korábban azonosított duplikált plazmidpár kezelése explicit módon történik:
+
+Az `NZ_CP062773.1` kizárásra kerül a modellezésből, míg az `NZ_CP062741.1` megmarad.
+
+Kimenet:
+
+`data/metadata/sequence_group_assignments.tsv`
+
+### 4. lépés: Csoporttudatos train/test felosztás létrehozása
+
+Szkript:
+
+`scripts/evaluation/create_group_aware_train_test_split.py`
+
+Bemenet:
+
+`data/metadata/sequence_group_assignments.tsv`
+
+A felosztás minden szekvenciaosztályon belül külön történik.
+
+Egy genetikai csoport valamennyi tagja ugyanabba az adathalmazba kerül. Az algoritmus teljes csoportokat választ ki, miközben a 80:20 arányú train/test felosztásra és a teszthalmaz gazdafajok szerinti kiegyensúlyozására törekszik.
+
+Az alkalmazott random seed értékek:
+
+| Szekvenciaosztály | Random seed |
+|---|---:|
+| Kromoszóma | 42 |
+| Plazmid | 43 |
+| Fág | 44 |
+
+A kimeneti manifest a következő mezőkkel egészül ki:
+
+- `split`: train, test vagy excluded_duplicate
+- `split_seed`: az adott szekvenciaosztályhoz ténylegesen használt seed
+- `test_fraction`: a célzott tesztarány (0.20)
+
+A szkript ellenőrzi, hogy egyetlen genetikai csoport sem oszlik meg a train és a test halmaz között.
+
+Kimenet:
+
+`data/metadata/train_test_split_manifest.tsv`
+
+A jelenlegi adatkészlet eredményei:
+- 167 train rekord
+- 42 test rekord
+- 1 kizárt duplikátum
+- Összesen 210 eredeti rekord
+
+Minden genetikai csoport egyben marad a train/test felosztás során.
+
+## 4. A munkafolyamat futtatása
+
+A parancsokat a repository gyökérkönyvtárából kell végrehajtani.
+
+A munkafolyamat lépéseinek listázása:
+
+    python scripts/run_group_aware_preprocessing.py --list-steps
+
+A szükséges bemeneti fájlok ellenőrzése:
+
+    python scripts/run_group_aware_preprocessing.py --check
+
+A teljes munkafolyamat végrehajtása:
+
+    python scripts/run_group_aware_preprocessing.py
+
+A központi futtatóprogram a négy lépést meghatározott sorrendben hajtja végre. Bármely lépés hibája, illetve egy elvárt kimeneti fájl létrehozásának elmaradása esetén leállítja a folyamatot.
+
+## 5. Tesztek
+
+Az egységtesztek futtatása:
 
     python -m unittest discover -s tests -v
 
-The 10 tests cover Mash thresholds, transitive grouping,
-incomplete and duplicate comparisons, train/test group integrity,
-class-specific group identifiers, and excluded duplicate handling.
+A 10 teszt a következő eseteket fedi le:
+- Mash-küszöbértékek határon történő kezelése
+- A küszöbértékeket meghaladó összehasonlítások elutasítása
+- Tranzitív összefüggő komponensek létrehozása
+- Hiányos és duplikált páronkénti összehasonlítások felismerése
+- A train/test genetikai csoportintegritásának ellenőrzése
+- Osztályspecifikus csoportazonosítók kezelése
+- A kizárt duplikátumok megfelelő kezelése
 
-All 10 tests passed during the current validation run.
+A jelenlegi validáció során mind a 10 teszt sikeresen lefutott.
 
-## 6. Reproducibility notes
+## 6. Reprodukálhatósági megjegyzések
 
-The workflow uses existing upstream inputs for chromosome ANI
-clusters, phage vOTU assignments, and raw pairwise Mash results.
-It does not regenerate these upstream analyses.
+A munkafolyamat a kromoszómák ANI-klaszterezésének, a fágok vOTU-hozzárendelésének és a nyers páronkénti Mash-eredményeknek a már meglévő, korábban előállított bemeneteit használja.
 
-The workflow creates the annotated Mash results, plasmid groups,
-unified group assignment manifest, and group-aware train/test
-split manifest.
+Ezeket a korábbi elemzéseket nem generálja újra.
 
-The original FASTA and metadata input files are not modified.
+A munkafolyamat a következő kimeneteket hozza létre:
+- Annotált Mash-eredmények
+- Plazmid-hasonlósági csoportok
+- Egységes genetikai csoport-hozzárendelési manifest
+- Csoporttudatos train/test felosztási manifest
+
+Az eredeti FASTA- és metaadatfájlok nem módosulnak.
