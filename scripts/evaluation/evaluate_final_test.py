@@ -7,6 +7,7 @@ It writes a timestamped report under results/final_evaluation/.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import importlib.util
 import json
@@ -34,9 +35,9 @@ SPLIT_DIR = PROJECT_ROOT / "data/processed/kmer_features/model_splits"
 TEST_METADATA_PATH = SPLIT_DIR / "test_metadata.tsv"
 FIT_METADATA_PATH = SPLIT_DIR / "fit_train_metadata.tsv"
 VALIDATION_METADATA_PATH = SPLIT_DIR / "validation_metadata.tsv"
-SELECTION_MANIFEST = (
+DEFAULT_SELECTION_MANIFEST = (
     PROJECT_ROOT
-    / "results/hyperparameter_search/run_20261208_201502/best_configuration_by_model_and_k.tsv"
+    / "results/final_test_selection/best_configuration_by_model_and_k.tsv"
 )
 MLP_SCRIPT = PROJECT_ROOT / "scripts/evaluation/train_mlp_baseline.py"
 KAN_SCRIPT = PROJECT_ROOT / "scripts/evaluation/train_kan_baseline.py"
@@ -292,15 +293,31 @@ def main() -> None:
     if Path.cwd() != PROJECT_ROOT:
         raise RuntimeError("Run this script from the project root directory.")
 
+    parser = argparse.ArgumentParser(
+        description="Evaluate validation-selected MLP/KAN checkpoints on the independent test set."
+    )
+    parser.add_argument(
+        "--selection-manifest",
+        type=Path,
+        default=DEFAULT_SELECTION_MANIFEST,
+        help="Path to the validation-selected model manifest (TSV).",
+    )
+    args = parser.parse_args()
+
+    selection_manifest = args.selection_manifest.expanduser()
+    if not selection_manifest.is_absolute():
+        selection_manifest = PROJECT_ROOT / selection_manifest
+    selection_manifest = selection_manifest.resolve()
+
     print("=" * 82)
     print("FINAL MLP / KAN TEST-SET EVALUATION")
     print("=" * 82)
 
-    for required_path in [TEST_METADATA_PATH, SELECTION_MANIFEST, MLP_SCRIPT, KAN_SCRIPT]:
+    for required_path in [TEST_METADATA_PATH, selection_manifest, MLP_SCRIPT, KAN_SCRIPT]:
         if not required_path.is_file():
             raise FileNotFoundError(f"Required input file not found: {required_path}")
 
-    selected_rows = read_tsv(SELECTION_MANIFEST)
+    selected_rows = read_tsv(selection_manifest)
     expected_pairs = {(model, k) for model in ("mlp", "kan") for k in K_VALUES}
     actual_pairs = {(row.get("model", "").lower(), int(row["k"])) for row in selected_rows}
     if len(selected_rows) != 10 or actual_pairs != expected_pairs:
@@ -474,7 +491,7 @@ def main() -> None:
         "evaluation": "final independent test-set evaluation",
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "test_metadata": str(TEST_METADATA_PATH),
-        "selection_manifest": str(SELECTION_MANIFEST),
+        "selection_manifest": str(selection_manifest),
         "number_of_checkpoints": len(selected_rows),
         "models": ["MLP", "KAN"],
         "k_values": K_VALUES,
