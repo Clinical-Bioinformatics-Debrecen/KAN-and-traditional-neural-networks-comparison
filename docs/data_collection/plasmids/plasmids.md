@@ -1,88 +1,101 @@
+# Plazmidadatok gyűjtése
 
-# Plasmid Data Collection
+## 1. Adatforrás
 
-## 1. Data source
+A plazmidszekvenciák metaadatai a PLSDB adatbázisból kerültek begyűjtésre.
 
-Plasmid sequence metadata was collected from PLSDB.
+Forrás: https://ccb-microbe.cs.uni-saarland.de/plsdb2025/
 
-Source: https://ccb-microbe.cs.uni-saarland.de/plsdb2025/
+A letöltött PLSDB-összefoglaló 72 360 rekordot tartalmazott.
 
-The downloaded PLSDB summary contained 72,360 records.
+Az adathalmaz szűrése a `TAXONOMY.TAXONOMY_species` mező és a hozzá tartozó NCBI TaxID-azonosítók alapján történt.
 
-The dataset was filtered using the
-`TAXONOMY.TAXONOMY_species` field and the corresponding NCBI TaxIDs.
+## 2. Vizsgált fajok
 
-## 2. Target species
+A vizsgálatba hét baktériumfaj került bevonásra:
 
-Seven bacterial species were included:
-
-| Species | TaxID | Candidate plasmids |
+| Faj | TaxID | Jelölt plazmidok száma |
 |---|---:|---:|
-| Escherichia coli | 562 | 14,262 |
-| Enterococcus faecium | 1352 | 1,938 |
-| Staphylococcus aureus | 1280 | 2,124 |
-| Klebsiella pneumoniae | 573 | 10,708 |
-| Acinetobacter baumannii | 470 | 1,274 |
+| Escherichia coli | 562 | 14 262 |
+| Enterococcus faecium | 1352 | 1 938 |
+| Staphylococcus aureus | 1280 | 2 124 |
+| Klebsiella pneumoniae | 573 | 10 708 |
+| Acinetobacter baumannii | 470 | 1 274 |
 | Pseudomonas aeruginosa | 287 | 476 |
 | Enterobacter cloacae | 550 | 564 |
-| **Total** | | **31,346** |
+| **Összesen** | | **31 346** |
 
-## 3. Representative plasmid selection
+## 3. Reprezentatív plazmidok kiválasztása
 
-Ten plasmids were selected for each bacterial species,
-resulting in a total of 70 representative plasmids.
+Minden baktériumfajból 10 plazmid került kiválasztásra, így összesen 70 reprezentatív plazmidból álló adathalmaz jött létre.
 
-Selection considered:
+A kiválasztás során az alábbi szempontokat vettük figyelembe:
 
-- Predicted plasmid mobility:
-  - 4 non-mobilizable
-  - 3 mobilizable
-  - 3 conjugative
-- Sequence length distribution.
-- Plasmid topology, with linear plasmids included
-  where their frequency in the candidate dataset allowed it.
+- A plazmidok előre jelzett mobilitása:
+  - 4 nem mobilizálható (non-mobilizable)
+  - 3 mobilizálható (mobilizable)
+  - 3 konjugatív (conjugative)
+- A szekvenciahosszak eloszlása.
+- A plazmidok topológiája; a lineáris plazmidok is bekerültek, amennyiben azok előfordulási gyakorisága a jelölt adathalmazban ezt lehetővé tette.
 
-Length-based stratification was used within each mobility
-category to obtain a range of plasmid sizes.
+A plazmidok méretének változatossága érdekében a hosszúság szerinti rétegzett kiválasztást alkalmaztuk az egyes mobilitási kategóriákon belül.
 
-The resulting dataset is a balanced representative
-sample and does not reproduce the original mobility
-class frequencies of PLSDB.
+Az így létrejött adathalmaz kiegyensúlyozott, reprezentatív mintát képez, és nem tükrözi a PLSDB eredeti mobilitási osztályainak gyakorisági arányait.
 
-This is a metadata-based selection strategy; an
-all-vs-all sequence similarity analysis was not performed.
+**Fontos módszertani megjegyzés:** a reprezentáns plazmidok kezdeti kiválasztása metaadatokon alapult; ennek a kiválasztási lépésnek nem volt része az all-vs-all szekvenciahasonlósági elemzés.
 
-## 4. FASTA sequence retrieval
+## 4. FASTA-szekvenciák letöltése
 
-The selected sequences were downloaded from NCBI
-using the accession identifiers stored in PLSDB.
+A kiválasztott szekvenciák letöltése az NCBI adatbázisból történt, a PLSDB-ben tárolt accession-azonosítók felhasználásával.
 
-The downloaded sequences were checked for:
+A letöltött szekvenciák ellenőrzése az alábbi szempontok szerint történt:
 
-- Accession consistency.
-- Number of retrieved records.
-- Sequence length agreement with PLSDB metadata.
+- Az accession-azonosítók egyezősége.
+- A letöltött rekordok száma.
+- A szekvenciahosszak egyezősége a PLSDB metaadataival.
 
-All 70 sequences were successfully retrieved, and
-their lengths matched the corresponding PLSDB records.
+Mind a 70 szekvencia sikeresen letöltésre került, és hosszuk megegyezett a megfelelő PLSDB-rekordokban szereplő értékekkel.
 
-## 5. Output files
+## 5. A kiválasztott plazmidok páronkénti Mash-elemzése
+
+A reprezentáns plazmidok kiválasztását és letöltését követően a 70 plazmid között teljes páronkénti Mash-összehasonlítás készült.
+
+A vizsgálat összesen 2415 plazmidpárt foglalt magában (70 választható két elemű kombinációja).
+
+A hasonlósági csoportok meghatározása az alábbi küszöbértékek alapján történt:
+
+- Mash-távolság <= 0.05
+- P-érték <= 0.01
+
+A plazmidok csoportosítása irányítatlan hasonlósági gráf összefüggő komponenseinek meghatározásával történt. Ez a tranzitív kapcsolatokat is figyelembe veszi: két plazmid akkor is ugyanabba a csoportba kerülhet, ha közöttük nincs közvetlen, küszöbértéknek megfelelő kapcsolat, de egy köztes plazmidon keresztül összefüggő komponenst alkotnak.
+
+A jelenlegi adatkészletben a 70 plazmid 54 összefüggő komponensbe került.
+
+A későbbi csoporttudatos train/test felosztás során ezek a genetikai csoportok egyben maradnak, így a hasonló plazmidok nem kerülhetnek különböző adatfelosztásokba.
+
+## 6. Kimeneti fájlok
+
+Az adatgyűjtés főbb kimeneti fájljai:
 
 - `data/metadata/plasmids/plasmid_candidates_7species.tsv`
 - `data/metadata/plasmids/plasmid_representatives_10_provisional.tsv`
 - `data/metadata/plasmids/plasmid_fasta_download_manifest.tsv`
 - `data/processed/plasmids/plasmids_70.fasta`
 
-Download script:
+A későbbi Mash-elemzés kimeneti fájljai:
+
+- `results/metrics/plasmids/plasmid_mash_pairs.tsv`
+- `results/metrics/plasmids/plasmid_mash_pairs_annotated.tsv`
+- `results/metrics/plasmids/plasmid_mash_groups_005.tsv`
+
+Letöltő szkript:
 
 - `scripts/download/download_plasmid_fastas.py`
 
-## 6. Summary
+## 7. Összefoglalás
 
-The plasmid data collection phase resulted in
-70 representative plasmid sequences from seven
-bacterial species.
+A plazmidadatok gyűjtésének eredményeként hét baktériumfajból összesen 70 reprezentatív plazmidszekvencia került kiválasztásra és letöltésre.
 
-The resulting dataset is intended for use alongside
-the bacterial chromosome dataset in the genomic
-sequence classification project.
+A reprezentánsok kiválasztását metaadat-alapú szűrés és rétegzett mintavételezés alapozta meg. Ezt követően a kiválasztott plazmidokon teljes páronkénti Mash-elemzés történt, amely 54 összefüggő genetikai csoport azonosítását eredményezte.
+
+Az így létrejött adathalmaz a baktériumok kromoszómáit és a bakteriofágokat tartalmazó adathalmazokkal együtt szolgál alapul a genomi szekvenciaosztályozási projekthez.
