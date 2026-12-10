@@ -1,169 +1,155 @@
-# PyKAN Implementation and Final Model Comparison
+# PyKAN implementáció és a végleges modellek összehasonlítása
 
-## Objective
+## Célkitűzés
 
-This project compares three model families for genomic sequence
-classification: Multilayer Perceptron (MLP), Efficient-KAN and original
-PyKAN. The three classes are chromosome, plasmid and bacteriophage.
+A projekt három modellcsalád teljesítményét hasonlítja össze genomiális szekvenciák osztályozásában: a többrétegű perceptront (Multilayer Perceptron, MLP), az Efficient-KAN-t és az eredeti PyKAN-t. A vizsgálat három szekvenciaosztályra terjed ki: kromoszómákra, plazmidokra és bakteriofágokra.
 
-Input representations are normalized k-mer frequency vectors for
-k = 3, 4, 5, 6 and 7.
+A modellek bemeneti reprezentációját normalizált k-mer gyakorisági vektorok alkotják, ahol a k értéke 3, 4, 5, 6 és 7.
 
-## Data and evaluation
+## Adatok és kiértékelés
 
-All models used the same feature matrices and data splits.
+Valamennyi modell ugyanazokat a jellemzőmátrixokat és adathalmaz-felosztásokat használta.
 
-| Subset | Fragments |
+| Adathalmaz-rész | Fragmensszám |
 |---|---:|
-| Fit-train | 4,947 |
-| Validation | 1,233 |
-| Independent test | 1,143 |
+| Illesztéshez használt tanítóhalmaz (Fit-train) | 4 947 |
+| Validációs halmaz | 1 233 |
+| Független teszthalmaz | 1 143 |
 
-The independent test set contains 381 fragments per class.
-Genetic-group separation was verified: 152 train/validation groups
-and 40 test groups, with no overlap.
+A független teszthalmaz osztályonként 381 fragmenst tartalmaz. A genetikai csoportok szerinti elkülönítést ellenőriztük: a tanító- és validációs halmazban összesen 152, míg a teszthalmazban 40 genetikai csoport szerepelt, átfedés nélkül.
 
-| k-mer | Input features |
+| k-mer | Bemeneti jellemzők száma |
 |---|---:|
 | 3-mer | 64 |
 | 4-mer | 256 |
-| 5-mer | 1,024 |
-| 6-mer | 4,096 |
-| 7-mer | 16,384 |
+| 5-mer | 1 024 |
+| 6-mer | 4 096 |
+| 7-mer | 16 384 |
 
-## PyKAN architecture
+## PyKAN-architektúra
 
-Package: `pykan==0.2.8`
+Csomag: `pykan==0.2.8`
 
-Each model uses architecture `[4**k, hidden_width, 3]`.
+Mindegyik modell a következő architektúrát alkalmazza: `[4**k, hidden_width, 3]`.
 
-| k-mer | Hidden width | Trainable parameters |
+| k-mer | Rejtett réteg szélessége | Tanítható paraméterek száma |
 |---|---:|---:|
-| 3-mer | 18 | 16,884 |
-| 4-mer | 11 | 39,886 |
-| 5-mer | 10 | 143,780 |
-| 6-mer | 9 | 516,474 |
-| 7-mer | 9 | 2,064,762 |
+| 3-mer | 18 | 16 884 |
+| 4-mer | 11 | 39 886 |
+| 5-mer | 10 | 143 780 |
+| 6-mer | 9 | 516 474 |
+| 7-mer | 9 | 2 064 762 |
 
-Hidden widths were selected to approximately match the MLP parameter
-counts. This controls model size approximately, but does not imply
-identical model capacity or regularization.
+A rejtett réteg szélességét úgy választottuk meg, hogy a paraméterszám megközelítőleg megegyezzen az MLP-modellek paraméterszámával. Ez hozzávetőlegesen kontrollálja a modellek méretét, azonban nem jelenti azt, hogy a modellek kapacitása vagy regularizációja azonos lenne.
 
-PyKAN settings:
-- Grid size: 5
-- Spline order: 3
-- Base function: SiLU
-- Symbolic branch disabled
-- Activation storage disabled
-- Numerical speed mode enabled
-- Automatic checkpoint saving disabled
+A PyKAN beállításai:
 
-The grid interval for each k-mer was derived only from the fit-train
-feature maximum, with a 5% margin. Validation and test data were not
-used to determine the grid range.
+- Rácsméret (Grid size): 5
+- Szplájnrend (Spline order): 3
+- Alapfüggvény (Base function): SiLU
+- Szimbolikus ág kikapcsolva
+- Aktivációk tárolása kikapcsolva
+- Numerikus sebességmód engedélyezve
+- Automatikus checkpoint-mentés kikapcsolva
 
-## Training configuration
+Az egyes k-mer reprezentációkhoz tartozó rácsintervallumot kizárólag az illesztéshez használt tanítóhalmaz (Fit-train) jellemzőinek maximumából határoztuk meg, 5%-os biztonsági ráhagyással. A validációs és tesztadatokat nem használtuk fel a rácstartomány meghatározásához.
 
-| Setting | Value |
+## Tanítási konfiguráció
+
+| Beállítás | Érték |
 |---|---:|
-| Optimizer | AdamW |
-| Learning rate | 0.001 |
-| Weight decay | 0.0001 |
-| Batch size | 32 |
-| Maximum epochs | 100 |
-| Early-stopping patience | 12 |
-| Random seed | 42 |
-| Gradient clipping | 1.0 |
-| Checkpoint selection | Validation macro loss |
+| Optimalizáló | AdamW |
+| Tanulási ráta | 0,001 |
+| Súlycsökkentés (Weight decay) | 0,0001 |
+| Batchméret | 32 |
+| Maximális epochok száma | 100 |
+| Korai leállítás türelmi értéke (Patience) | 12 |
+| Véletlenszám-generátor magja (Random seed) | 42 |
+| Gradiensvágás (Gradient clipping) | 1,0 |
+| Checkpoint kiválasztása | Validációs makróveszteség alapján |
 
-Class weights were calculated from fit-train labels. The learning-rate
-scheduler was ReduceLROnPlateau.
+Az osztálysúlyokat az illesztéshez használt tanítóhalmaz címkéi alapján számítottuk ki. A tanulásirátát-szabályozó ütemező a ReduceLROnPlateau algoritmus volt.
 
-## PyKAN validation results
+## PyKAN validációs eredmények
 
-| k-mer | Accuracy | Macro F1 | Balanced accuracy | Macro ROC-AUC |
+| k-mer | Pontosság (Accuracy) | Makró F1 | Kiegyensúlyozott pontosság (Balanced accuracy) | Makró ROC-AUC |
 |---|---:|---:|---:|---:|
-| 3-mer | 0.6180 | 0.6133 | 0.6190 | 0.7829 |
-| 4-mer | 0.5929 | 0.5930 | 0.5930 | 0.7585 |
-| 5-mer | 0.6018 | 0.6007 | 0.6024 | 0.7776 |
-| 6-mer | 0.5977 | 0.5972 | 0.5981 | 0.7747 |
-| 7-mer | 0.5458 | 0.5427 | 0.5468 | 0.7427 |
+| 3-mer | 0,6180 | 0,6133 | 0,6190 | 0,7829 |
+| 4-mer | 0,5929 | 0,5930 | 0,5930 | 0,7585 |
+| 5-mer | 0,6018 | 0,6007 | 0,6024 | 0,7776 |
+| 6-mer | 0,5977 | 0,5972 | 0,5981 | 0,7747 |
+| 7-mer | 0,5458 | 0,5427 | 0,5468 | 0,7427 |
 
-Best epochs for k = 3, 4, 5, 6 and 7 were 11, 12, 28, 32 and 94.
+A k = 3, 4, 5, 6 és 7 esetében a legjobb epochok rendre 11, 12, 28, 32 és 94 voltak.
 
-## Final independent test results
+## Végleges, független teszteredmények
 
-All 15 validation-selected checkpoints were evaluated on the same
-independent test set.
+Mind a 15, validációs eredmények alapján kiválasztott checkpointot ugyanazon a független teszthalmazon értékeltük ki.
 
-| Model | k-mer | Accuracy | Macro F1 | ROC-AUC | Macro AP |
+| Modell | k-mer | Pontosság (Accuracy) | Makró F1 | ROC-AUC | Makró AP |
 |---|---:|---:|---:|---:|---:|
-| MLP | 3 | 0.6352 | 0.6347 | 0.7814 | 0.6690 |
-| MLP | 4 | 0.6457 | 0.6450 | 0.8099 | 0.7016 |
-| MLP | 5 | 0.6212 | 0.6202 | 0.7930 | 0.6763 |
-| MLP | 6 | 0.6299 | 0.6279 | 0.7933 | 0.6910 |
-| MLP | 7 | 0.6535 | 0.6520 | 0.8309 | 0.7372 |
-| Efficient-KAN | 3 | 0.6308 | 0.6286 | 0.7931 | 0.6933 |
-| Efficient-KAN | 4 | 0.6115 | 0.6095 | 0.7842 | 0.6559 |
-| Efficient-KAN | 5 | 0.6273 | 0.6265 | 0.7942 | 0.6808 |
-| Efficient-KAN | 6 | 0.6299 | 0.6291 | 0.8107 | 0.7080 |
-| Efficient-KAN | 7 | 0.6203 | 0.6194 | 0.8030 | 0.6955 |
-| PyKAN | 3 | 0.6080 | 0.6041 | 0.7851 | 0.6763 |
-| PyKAN | 4 | 0.6080 | 0.6072 | 0.7747 | 0.6446 |
-| PyKAN | 5 | 0.6150 | 0.6132 | 0.7969 | 0.6825 |
-| PyKAN | 6 | 0.6404 | 0.6400 | 0.8123 | 0.7103 |
-| PyKAN | 7 | 0.5879 | 0.5855 | 0.7653 | 0.6390 |
+| MLP | 3 | 0,6352 | 0,6347 | 0,7814 | 0,6690 |
+| MLP | 4 | 0,6457 | 0,6450 | 0,8099 | 0,7016 |
+| MLP | 5 | 0,6212 | 0,6202 | 0,7930 | 0,6763 |
+| MLP | 6 | 0,6299 | 0,6279 | 0,7933 | 0,6910 |
+| MLP | 7 | 0,6535 | 0,6520 | 0,8309 | 0,7372 |
+| Efficient-KAN | 3 | 0,6308 | 0,6286 | 0,7931 | 0,6933 |
+| Efficient-KAN | 4 | 0,6115 | 0,6095 | 0,7842 | 0,6559 |
+| Efficient-KAN | 5 | 0,6273 | 0,6265 | 0,7942 | 0,6808 |
+| Efficient-KAN | 6 | 0,6299 | 0,6291 | 0,8107 | 0,7080 |
+| Efficient-KAN | 7 | 0,6203 | 0,6194 | 0,8030 | 0,6955 |
+| PyKAN | 3 | 0,6080 | 0,6041 | 0,7851 | 0,6763 |
+| PyKAN | 4 | 0,6080 | 0,6072 | 0,7747 | 0,6446 |
+| PyKAN | 5 | 0,6150 | 0,6132 | 0,7969 | 0,6825 |
+| PyKAN | 6 | 0,6404 | 0,6400 | 0,8123 | 0,7103 |
+| PyKAN | 7 | 0,5879 | 0,5855 | 0,7653 | 0,6390 |
 
-The strongest MLP test result was obtained with 7-mer features
-(Macro F1 = 0.6520). The strongest Efficient-KAN result was obtained
-with 6-mer features (Macro F1 = 0.6291). The strongest PyKAN result
-was obtained with 6-mer features (Macro F1 = 0.6400).
+Az MLP-modellek közül a legjobb teszteredményt a 7-mer reprezentációval értük el (Makró F1 = 0,6520). Az Efficient-KAN esetében a 6-mer reprezentáció bizonyult a legeredményesebbnek (Makró F1 = 0,6291). A PyKAN szintén a 6-mer reprezentációval érte el a legjobb eredményét (Makró F1 = 0,6400).
 
-These are descriptive test results. They must not be used for
-post-hoc model selection or additional hyperparameter tuning.
+Ezek leíró jellegű teszteredmények. Nem használhatók utólagos modellkiválasztásra vagy további hiperparaméter-optimalizálásra.
 
-## Interpretation and limitations
+## Értelmezés és korlátok
 
-The best-performing k-mer representation differs between model
-families. MLP performed best with 7-mer features, while PyKAN performed
-best with 6-mer features. PyKAN was competitive, but its performance
-decreased at 7-mer; phage recognition was particularly challenging.
+A különböző modellcsaládok esetében eltérő k-mer reprezentáció bizonyult a legeredményesebbnek. Az MLP a 7-mer, míg a PyKAN a 6-mer reprezentációval teljesített a legjobban. A PyKAN versenyképes teljesítményt nyújtott, azonban a 7-mer reprezentáció esetében teljesítménycsökkenés volt megfigyelhető; különösen a bakteriofágok felismerése bizonyult nehéz feladatnak.
 
-Parameter-count matching does not imply equivalent model capacity.
-The results describe the evaluated configurations and single random
-seed; they do not establish that one architecture is universally
-superior.
+A paraméterszámok egyeztetése nem jelenti a modellek kapacitásának azonosságát. Az eredmények a vizsgált konfigurációkra és egyetlen véletlenszám-magra (random seed) vonatkoznak; ezért nem bizonyítják, hogy valamelyik architektúra általánosságban minden esetben felülmúlná a többit.
 
-## Reproducibility
+## Reprodukálhatóság
 
-This upload includes source code, environment requirements and result
-summaries. Large generated artifacts are intentionally excluded:
-- Model checkpoints (`.pt`)
-- Sparse feature matrices (`.npz`)
-- Raw FASTA data
-- Fragment-level prediction files
+Ez a feltöltés tartalmazza a forráskódokat, a környezet telepítéséhez szükséges követelményeket és az eredmények összefoglalóit. A nagy méretű, generált állományokat szándékosan kihagytuk:
 
-To rerun training or final evaluation, the corresponding feature
-matrices and checkpoint files must be made available at the paths
-expected by the scripts.
+- Modell-checkpointok (`.pt`)
+- Ritka jellemzőmátrixok (`.npz`)
+- Nyers FASTA-adatok
+- Fragmensszintű predikciós fájlok
 
-The final evaluator uses the original MLP and Efficient-KAN validation
-selection manifest and checkpoints. Set `KAN_ORIGINAL_ROOT` if the
-original worktree is not located next to the PyKAN worktree.
+A tanítás vagy a végleges kiértékelés újbóli futtatásához a megfelelő jellemzőmátrixokat és checkpointfájlokat a szkriptek által elvárt elérési útvonalakon kell rendelkezésre bocsátani.
 
-## Environment
+A végleges kiértékelő szkript az eredeti MLP és Efficient-KAN modellek validációs kiválasztási jegyzékét (selection manifest), valamint a hozzájuk tartozó checkpointokat használja. Ha az eredeti munkakönyvtár (worktree) nem a PyKAN munkakönyvtár mellett található, a `KAN_ORIGINAL_ROOT` változót kell beállítani.
 
-Tested with Python 3.11.18, PyTorch 2.2.2+cu121, NumPy 1.26.4,
-pandas 2.2.3, PyKAN 0.2.8 and an NVIDIA GeForce RTX 3050 6 GB Laptop GPU.
+## Szoftver- és hardverkörnyezet
 
-Install PyTorch separately with a compatible platform build.
-For the tested CUDA 12.1 build:
+A tesztelés a következő környezetben történt:
 
-`python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121`
+- Python 3.11.18
+- PyTorch 2.2.2+cu121
+- NumPy 1.26.4
+- pandas 2.2.3
+- PyKAN 0.2.8
+- NVIDIA GeForce RTX 3050 6 GB Laptop GPU
 
-Then install the remaining packages:
+A PyTorch-ot külön kell telepíteni, a platformmal kompatibilis verzióban.
 
-`python -m pip install -r requirements-pykan.txt`
+A teszteléshez használt CUDA 12.1-es verzió telepítése:
 
-Efficient-KAN 0.1.0 is included under `vendor/efficient_kan/`
-with its original MIT license and copyright notice.
+```bash
+python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+```
+
+Ezt követően a fennmaradó csomagok telepítése:
+
+```bash
+python -m pip install -r requirements-pykan.txt
+```
+
+Az Efficient-KAN 0.1.0 verziója a `vendor/efficient_kan/` könyvtárban található, az eredeti MIT licenccel és szerzői jogi nyilatkozattal együtt.
