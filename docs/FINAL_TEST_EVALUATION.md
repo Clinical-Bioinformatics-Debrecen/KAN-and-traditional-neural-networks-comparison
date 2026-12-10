@@ -1,264 +1,235 @@
-# Reproducible MLP/KAN Training and Final Test Evaluation
+# Reprodukálható MLP/KAN-tanítás és végső tesztértékelés
 
-## Purpose
+## Cél
 
-This document describes the reproducible workflow from genomic
-fragment generation to the independent final test evaluation of
-MLP and KAN models.
+Ez a dokumentum a genomikai fragmentumok előállításától az MLP- és KAN-modellek független végső tesztértékeléséig tartó, reprodukálható munkafolyamatot mutatja be.
 
-Model selection is performed using validation data only.
-The independent test set is not used for hyperparameter selection,
-checkpoint selection, or model tuning.
+A modellválasztás kizárólag validációs adatok felhasználásával történik. A független teszthalmazt nem használjuk hiperparaméter-választásra, checkpointok kiválasztására vagy modellhangolásra.
 
-All commands must be executed from the repository root.
+Minden parancsot a repository gyökérkönyvtárából kell végrehajtani.
 
-## 1. Balanced fragment generation
+## 1. Kiegyensúlyozott fragmentumok előállítása
 
-Script:
+Szkript:
 
     scripts/evaluation/create_balanced_fragments.py
 
-Command:
+Futtatás:
 
     python scripts/evaluation/create_balanced_fragments.py
 
-Inputs:
+Bemenetek:
 
-- data/metadata/train_test_split_manifest.tsv
-- FASTA files referenced by the manifest
+- `data/metadata/train_test_split_manifest.tsv`
+- A manifestben hivatkozott FASTA-fájlok
 
-The script requires 209 eligible modeling samples and uses the
-genetic group assignments and original train/test labels.
+A szkript 209, modellezésre kijelölt mintát vár, és a genetikai csoportok hozzárendeléseit, valamint az eredeti train/test címkéket használja.
 
-Fragment generation settings:
+A fragmentum-előállítás beállításai:
 
-- Fragment length: 1,000 bp
-- Maximum candidate fragments per genome: 60
+- Fragmentumhossz: 1000 bp
+- Mintánként legfeljebb 60 jelölt fragmentum
 - Random seed: 42
-- Non-overlapping windows
-- Only canonical A, C, G and T sequences are retained
-- Fragment allocation is balanced across original genomes
-- Genetic groups are checked for train/test separation
+- Nem átfedő szekvenciaablakok
+- Csak az A, C, G és T bázisokat tartalmazó szekvenciák maradnak meg
+- A fragmentumok elosztása az eredeti genomok között kiegyensúlyozott
+- A genetikai csoportok train/test elkülönítését a szkript ellenőrzi
 
-The random generator is initialized separately for each sample
-using the global seed and sample identifier.
+A véletlenszám-generátor minden mintához külön inicializálódik a globális seed és a mintaazonosító felhasználásával.
 
-Output directory:
+Kimeneti könyvtár:
 
     data/processed/fragments_1000bp/
 
-Main outputs:
+Főbb kimeneti fájlok:
 
-- train_fragments.fasta
-- test_fragments.fasta
-- fragment_manifest.tsv
-- fragment_summary.tsv
+- `train_fragments.fasta`
+- `test_fragments.fasta`
+- `fragment_manifest.tsv`
+- `fragment_summary.tsv`
 
-## 2. K-mer feature generation
+## 2. K-mer alapú jellemzők előállítása
 
-Script:
+Szkript:
 
     scripts/evaluation/create_kmer_features.py
 
-Command:
+Futtatás:
 
     python scripts/evaluation/create_kmer_features.py
 
-Inputs:
+Bemenetek:
 
-- data/processed/fragments_1000bp/train_fragments.fasta
-- data/processed/fragments_1000bp/test_fragments.fasta
-- data/processed/fragments_1000bp/fragment_manifest.tsv
+- `data/processed/fragments_1000bp/train_fragments.fasta`
+- `data/processed/fragments_1000bp/test_fragments.fasta`
+- `data/processed/fragments_1000bp/fragment_manifest.tsv`
 
-The script validates fragment identifiers, sequence lengths,
-DNA alphabet, metadata consistency and train/test assignments.
+A szkript ellenőrzi a fragmentumazonosítókat, a szekvenciahosszakat, a DNS-bázisok érvényességét, a metaadatok következetességét és a train/test hozzárendeléseket.
 
-It generates normalized k-mer frequency features for k=3, 4, 5, 6
-and 7. The expected dataset contains 6,180 training fragments and
-1,143 test fragments.
+Normalizált k-mer frekvenciajellemzőket állít elő k = 3, 4, 5, 6 és 7 értékekhez. Az elvárt adatkészlet 6180 train és 1143 test fragmentumot tartalmaz.
 
-Output directory:
+Kimeneti könyvtár:
 
     data/processed/kmer_features/
 
-Main outputs:
+Főbb kimeneti fájlok:
 
-- train_metadata.tsv
-- test_metadata.tsv
-- class_labels.tsv
-- k3_vocabulary.tsv through k7_vocabulary.tsv
-- train_k3.npz through train_k7.npz
-- test_k3.npz through test_k7.npz
-- kmer_feature_summary.tsv
+- `train_metadata.tsv`
+- `test_metadata.tsv`
+- `class_labels.tsv`
+- `k3_vocabulary.tsv` – `k7_vocabulary.tsv`
+- `train_k3.npz` – `train_k7.npz`
+- `test_k3.npz` – `test_k7.npz`
+- `kmer_feature_summary.tsv`
 
-## 3. Group-aware fit/validation/test split
+## 3. Genetikai csoportokat figyelembe vevő fit/validation/test felosztás
 
-Script:
+Szkript:
 
     scripts/evaluation/create_group_aware_validation_split.py
 
-Command:
+Futtatás:
 
     python scripts/evaluation/create_group_aware_validation_split.py
 
-Inputs:
+Bemenetek:
 
-- data/metadata/train_test_split_manifest.tsv
-- data/processed/kmer_features/train_metadata.tsv
-- data/processed/kmer_features/test_metadata.tsv
-- data/processed/kmer_features/train_k3.npz through train_k7.npz
-- data/processed/kmer_features/test_k3.npz through test_k7.npz
+- `data/metadata/train_test_split_manifest.tsv`
+- `data/processed/kmer_features/train_metadata.tsv`
+- `data/processed/kmer_features/test_metadata.tsv`
+- `data/processed/kmer_features/train_k3.npz` – `train_k7.npz`
+- `data/processed/kmer_features/test_k3.npz` – `test_k7.npz`
 
-The script splits the original training samples into fit-training
-and validation partitions while preserving genetic group integrity.
-The independent test partition is carried forward unchanged.
+A szkript az eredeti tanítóhalmaz mintáit fit-train és validation részekre osztja úgy, hogy közben megőrzi a genetikai csoportok integritását. A független test rész változatlanul kerül tovább a következő feldolgozási lépésbe.
 
-The selected random seed and validation fold are defined in the
-script and recorded in the sample-level output manifest.
+Az alkalmazott random seedet és validation foldot a szkript határozza meg, és az eredményül kapott, mintaszintű manifestben is rögzíti.
 
-Outputs:
+Kimeneti manifest:
 
     data/metadata/model_train_validation_split.tsv
 
+Kimeneti könyvtár:
+
     data/processed/kmer_features/model_splits/
 
-The split directory contains:
+A felosztási könyvtár a következő fájlokat tartalmazza:
 
-- fit_train_metadata.tsv
-- validation_metadata.tsv
-- test_metadata.tsv
-- fit_train_k3.npz through fit_train_k7.npz
-- validation_k3.npz through validation_k7.npz
-- test_k3.npz through test_k7.npz
+- `fit_train_metadata.tsv`
+- `validation_metadata.tsv`
+- `test_metadata.tsv`
+- `fit_train_k3.npz` – `fit_train_k7.npz`
+- `validation_k3.npz` – `validation_k7.npz`
+- `test_k3.npz` – `test_k7.npz`
 
-The output manifest records the model split, validation seed and
-selected validation fold for each sample.
+A kimeneti manifest minden mintához rögzíti a modellezési felosztást, a validation seedet és a kiválasztott validation foldot.
 
-## 4. MLP/KAN hyperparameter search
+## 4. MLP/KAN hiperparaméter-keresés
 
-Script:
+Szkript:
 
     scripts/evaluation/run_hyperparameter_search.py
 
-Command:
+Futtatás:
 
     python scripts/evaluation/run_hyperparameter_search.py
 
-The search uses the fit-training and validation partitions.
-The MLP and KAN baseline implementations provide the training
-functions and check that genetic groups are not shared between
-fit-training and validation data.
+A keresés a fit-train és validation adathalmazokat használja.
 
-Inputs include:
+Az MLP- és KAN-baseline implementációk biztosítják a tanítási függvényeket, valamint ellenőrzik, hogy a fit-train és validation adathalmazok között ne legyenek közös genetikai csoportok.
 
-- data/processed/kmer_features/model_splits/fit_train_metadata.tsv
-- data/processed/kmer_features/model_splits/validation_metadata.tsv
-- Fit-training and validation k-mer matrices
-- Existing baseline validation metrics under results/metrics/models/
+A bemenetek többek között:
 
-The search evaluates the predefined learning-rate and weight-decay
-configurations for both model families and k-mer sizes 3 through 7.
+- `data/processed/kmer_features/model_splits/fit_train_metadata.tsv`
+- `data/processed/kmer_features/model_splits/validation_metadata.tsv`
+- Fit-train és validation k-mer mátrixok
+- A `results/metrics/models/` könyvtárban található korábbi baseline validációs metrikák
 
-Checkpoint selection within a configuration follows the existing
-validation macro-loss early-stopping logic.
-Hyperparameter configurations are compared using validation
-Macro-F1.
+A keresés mindkét modellcsalád esetében kiértékeli az előre meghatározott tanulási ráta- és weight decay-konfigurációkat, a 3–7 közötti k-mer méretekhez.
 
-The test partition is not loaded or used by the search.
+Az adott konfiguráción belüli checkpoint kiválasztása a meglévő, validációs makro-veszteségen alapuló korai leállítási logikát követi.
 
-Each execution creates a timestamped directory:
+A hiperparaméter-konfigurációk összehasonlítása a validációs Macro-F1 alapján történik.
+
+A teszthalmazt a keresési folyamat nem tölti be és nem használja.
+
+Minden futtatás egy időbélyeggel ellátott könyvtárat hoz létre:
 
     results/hyperparameter_search/run_YYYYMMDD_HHMMSS/
 
-Important outputs include:
+Fontosabb kimenetek:
 
-- hyperparameter_search_all_results.tsv
-- best_configuration_by_model_and_k.tsv
-- best_configuration_overall_by_model.tsv
-- Configuration-specific checkpoints
-- Validation results and training histories
-- config.json files
+- `hyperparameter_search_all_results.tsv`
+- `best_configuration_by_model_and_k.tsv`
+- `best_configuration_overall_by_model.tsv`
+- Konfigurációspecifikus checkpointok
+- Validációs eredmények és tanítási előzmények
+- `config.json` fájlok
 
-Checkpoint paths in generated result manifests are stored relative
-to the repository root. Checkpoints must remain available at the
-paths recorded in the manifest.
+A generált eredmény-manifestekben a checkpointok útvonalai a repository gyökérkönyvtárához viszonyított relatív útvonalakként szerepelnek. A checkpointfájloknak továbbra is rendelkezésre kell állniuk a manifestben rögzített útvonalakon.
 
-## 5. Fixed selection manifest for the reported evaluation
+## 5. Rögzített modellválasztási manifest a közölt értékeléshez
 
-The repository includes a fixed selection manifest and the
-corresponding selected checkpoint files:
+A repository tartalmaz egy rögzített, verziókövetett modellválasztási manifestet és a hozzá tartozó kiválasztott checkpointfájlokat:
 
     results/final_test_selection/best_configuration_by_model_and_k.tsv
 
     results/final_test_selection/checkpoints/
 
-The manifest contains exactly ten selections: one MLP and one KAN
-checkpoint for each k-mer size from 3 to 7.
+A manifest pontosan tíz kiválasztást tartalmaz: minden 3–7 közötti k-mer mérethez egy MLP- és egy KAN-checkpointot.
 
-The checkpoint paths are relative to the repository root.
+A checkpointok útvonalai a repository gyökérkönyvtárához képest relatív útvonalak.
 
-This fixed manifest preserves the selected configurations used
-for the reported final evaluation. It allows that specific
-evaluation to be reproduced without repeating model training.
+Ez a rögzített manifest megőrzi a közölt végső értékeléshez használt modellkonfigurációkat. Így az adott értékelés megismétléséhez nincs szükség a modellek újbóli tanítására.
 
-## 6. Independent final test evaluation
+## 6. Független végső tesztértékelés
 
-Script:
+Szkript:
 
     scripts/evaluation/evaluate_final_test.py
 
-Run from the repository root.
+A futtatást a repository gyökérkönyvtárából kell végezni.
 
-To use the fixed, version-controlled selection manifest:
+A verziókövetett, alapértelmezett modellválasztási manifest használata:
 
     python scripts/evaluation/evaluate_final_test.py
 
-To specify a manifest generated by a particular hyperparameter
-search run:
+Egy adott hiperparaméter-keresési futás során generált manifest megadása:
 
     python scripts/evaluation/evaluate_final_test.py --selection-manifest results/hyperparameter_search/run_YYYYMMDD_HHMMSS/best_configuration_by_model_and_k.tsv
 
-The --selection-manifest argument accepts an absolute path or a
-path relative to the repository root.
+A `--selection-manifest` argumentum abszolút útvonalat vagy a repository gyökérkönyvtárához viszonyított relatív útvonalat is elfogad.
 
-Required inputs:
+Szükséges bemenetek:
 
-- data/processed/kmer_features/model_splits/test_metadata.tsv
-- data/processed/kmer_features/model_splits/test_k3.npz through test_k7.npz
-- The ten checkpoint files referenced by the selection manifest
-- scripts/evaluation/train_mlp_baseline.py
-- scripts/evaluation/train_kan_baseline.py
+- `data/processed/kmer_features/model_splits/test_metadata.tsv`
+- `data/processed/kmer_features/model_splits/test_k3.npz` – `test_k7.npz`
+- A modellválasztási manifestben hivatkozott tíz checkpointfájl
+- `scripts/evaluation/train_mlp_baseline.py`
+- `scripts/evaluation/train_kan_baseline.py`
 
-The script validates that the manifest contains exactly one
-selection for every MLP/KAN and k=3..7 combination.
+A szkript ellenőrzi, hogy a manifest pontosan egy kiválasztást tartalmaz-e minden MLP/KAN és k = 3–7 kombinációhoz.
 
-Each execution creates a timestamped directory:
+Minden futtatás egy időbélyeggel ellátott könyvtárat hoz létre:
 
     results/final_evaluation/run_YYYYMMDD_HHMMSS/
 
-Outputs include:
+A kimenetek többek között:
 
-- test_metrics_by_model_and_k.tsv
-- test_class_metrics.tsv
-- evaluation_manifest.tsv
-- evaluation_metadata.json
-- predictions/
-- confusion_matrices/
+- `test_metrics_by_model_and_k.tsv`
+- `test_class_metrics.tsv`
+- `evaluation_manifest.tsv`
+- `evaluation_metadata.json`
+- `predictions/`
+- `confusion_matrices/`
 
-The evaluation metadata records the selection manifest used and
-confirms that the test set was not used for model selection.
+Az értékelési metaadat rögzíti a felhasznált modellválasztási manifestet, és megerősíti, hogy a teszthalmaz nem vett részt a modellválasztásban.
 
-## 7. Reproducibility notes
+## 7. Reprodukálhatóság és értelmezés
 
-To reproduce the reported final evaluation, use the fixed
-selection manifest and its corresponding checkpoint files.
+A közölt végső tesztértékelés reprodukálásához a rögzített modellválasztási manifestet és a hozzá tartozó checkpointfájlokat kell használni.
 
-To perform a new model-selection run, execute the fragment
-generation, feature generation, group-aware validation split,
-and hyperparameter search steps in order. Then pass the newly
-generated selection manifest to the final evaluation script.
+Új modellválasztási futás elvégzéséhez egymás után végre kell hajtani a fragmentumgenerálás, a jellemző-előállítás, a genetikai csoportokat figyelembe vevő validation felosztás és a hiperparaméter-keresés lépéseit. Ezután az újonnan generált modellválasztási manifest útvonalát kell átadni a végső értékelő szkriptnek.
 
-A new hyperparameter search may select different configurations.
-Its output is a distinct model-selection run.
+Egy új hiperparaméter-keresés eltérő konfigurációkat választhat ki. Az így kapott eredményt ezért külön modellválasztási futásként kell kezelni.
 
-Final test results must not be used for further model tuning.
+A végső teszteredményeket nem szabad további modellhangolásra felhasználni.
