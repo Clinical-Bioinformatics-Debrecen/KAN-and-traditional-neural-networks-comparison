@@ -1,0 +1,101 @@
+Assembly Accession	Organism Name	Organism Taxonomic ID	Organism Infraspecific Names Strain	Assembly Name	Assembly Level	Assembly Status	Assembly Release Date	Assembly Stats Total Sequence Length	Assembly Stats Number of Contigs	Assembly Stats GC Percent	CheckM completeness	CheckM contamination
+GCF_000418345.1	Staphylococcus aureus	1280	Bmb9393	ASM41834v1	Complete Genome	current	2013-07-05	2983456	2	33	98.37	0.47
+GCF_000597965.1	Staphylococcus aureus	1280	502A	ASM59796v1	Complete Genome	current	2014-03-19	2787689	2	33	98.57	0.39
+GCF_000626615.2	Staphylococcus aureus	1280	FDAARGOS_5	ASM62661v3	Complete Genome	current	2018-02-15	2810186	1	33	98.18	0.39
+GCF_000695215.1	Staphylococcus aureus	1280	H-EMRSA-15	ASM69521v1	Complete Genome	current	2014-05-20	2846320	1	33	98.84	0.39
+GCF_000695875.1	Staphylococcus aureus	1280	UA-S391_USA300	ASM69587v1	Complete Genome	current	2014-05-27	2872916	1	33	97.95	0.39
+GCF_000746505.1	Staphylococcus aureus	1280	2395 USA500	ASM74650v1	Complete Genome	current	2014-08-29	2988052	2	33	97.69	0.51
+GCF_000756205.1	Staphylococcus aureus	1280	ATCC 25923	ASM75620v1	Complete Genome	current	2014-09-18	2806345	2	33	98.41	0.62
+GCF_000769575.1	Staphylococcus aureus	1280	Gv69	ASM76957v1	Complete Genome	current	2014-10-28	3046210	1	33	96.8	0.51
+GCF_000772025.1	Staphylococcus aureus	1280	FORC_001	ASM77202v1	Complete Genome	current	2014-11-05	2886017	1	33	97.84	0.81
+GCF_000815045.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81504v1	Complete Genome	current	2015-01-06	2872768	1	33	97.99	0.39
+GCF_000815085.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81508v1	Complete Genome	current	2015-01-06	2872779	1	33	97.99	0.39
+GCF_000815125.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81512v1	Complete Genome	current	2015-01-06	2872764	1	33	97.99	0.39
+GCF_000815165.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81516v1	Complete Genome	current	2015-01-06	2872779	1	33	97.99	0.39
+GCF_000815205.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81520v1	Complete Genome	current	2015-01-06	2872781	1	33	97.99	0.39
+GCF_000815245.1	Staphylococcus aureus	1280	ATCC BAA1680	ASM81524v1	Complete Genome	current	2015-01-06	2872771	1	33	97.99	0.39
+GCF_000953255.1	Staphylococcus aureus	1280	ILRI_Eymole1/1	Staphylococcus_aureus_Sa_ILRI_217	Complete Genome	current	2014-10-30	2874302	1	33	96.23	0.57
+GCF_000969225.1	Staphylococcus aureus	1280	FCFHV36	ASM96922v1	Complete Genome	current	2015-04-06	2849811	1	33	98.67	0.3
+GCF_001018645.2	Staphylococcus aureus	1280	FDAARGOS_2	ASM101864v2	Complete Genome	current	2018-02-21	2809993	4	33	98.13	0.39
+GCF_001018655.2	Staphylococcus aureus	1280	FDAARGOS_6	ASM101865v2	Complete Genome	current	2018-02-21	2759287	2	33	98.57	0.45
+GCF_001018685.2	Staphylococcus aureus	1280	FDAARGOS_4	ASM101868v2	Complete Genome	current	2018-01-29	2811767	1	33	98.55	0.39
+GCF_001018725.2	Staphylococcus aureus	1280	FDAARGOS_10	ASM101872v2	Complete Genome	current	2018-02-21	2873867	1	33	98.72	0.39
+GCF_001018735.2	Staphylococcus aureus	1280	FDAARGOS_12	ASM101873v2	Complete Genome	current	2018-01-30	2725742	2	33	98.69	0.39
+GCF_001018775.2	Staphylococcus aureus	1280	FDAARGOS_14	ASM101877v2	Complete Genome	current	2018-01-29	2764708	1	33	98.66	0.39
+GCF_001018805.1	Staphylococcus aureus	1280	FDAARGOS_15	ASM101880v2	Complete Genome	current	2018-02-21	2799899	1	33	98.69	0.39
+GCF_001018835.2	Staphylococcus aureus	1280	FDAARGOS_19	ASM101883v2	Complete Genome	current	2018-01-30	2879053	2	33	98.82	0.39
+GCF_001018845.2	Staphylococcus aureus	1280	FDAARGOS_21	ASM101884v2	Complete Genome	current	2018-01-29	2881244	1	33	98.68	0.51
+GCF_001018915.2	Staphylococcus aureus	1280	FDAARGOS_27	ASM101891v2	Complete Genome	current	2018-01-29	2740361	1	33	98.72	0.39
+GCF_001018975.2	Staphylococcus aureus	1280	FDAARGOS_30	ASM101897v2	Complete Genome	current	2018-01-29	2861652	1	33	98.03	0.68
+GCF_001019125.2	Staphylococcus aureus	1280	FDAARGOS_43	ASM101912v2	Complete Genome	current	2018-02-21	2820631	1	33	98.68	0.39
+GCF_001019205.2	Staphylococcus aureus	1280	FDAARGOS_48	ASM101920v2	Complete Genome	current	2018-02-21	2847351	4	33	98.44	0.98
+GCF_001019255.2	Staphylococcus aureus	1280	FDAARGOS_1	ASM101925v2	Complete Genome	current	2018-02-21	2855468	5	33	98.46	0.68
+GCF_001019275.2	Staphylococcus aureus	1280	FDAARGOS_7	ASM101927v2	Complete Genome	current	2018-01-30	2729076	2	33	98.57	0.39
+GCF_001019305.2	Staphylococcus aureus	1280	FDAARGOS_9	ASM101930v2	Complete Genome	current	2018-01-29	2814696	1	33	98.87	0.39
+GCF_001019395.2	Staphylococcus aureus	1280	FDAARGOS_20	ASM101939v2	Complete Genome	current	2018-01-29	2818312	1	33	98.33	0.54
+GCF_001019415.2	Staphylococcus aureus	1280	FDAARGOS_24	ASM101941v2	Complete Genome	current	2018-01-29	2697471	1	33	98.69	0.39
+GCF_001019435.2	Staphylococcus aureus	1280	FDAARGOS_25	ASM101943v2	Complete Genome	current	2018-01-29	2878504	1	33	98.13	0.39
+GCF_001019485.2	Staphylococcus aureus	1280	FDAARGOS_35	ASM101948v2	Complete Genome	current	2018-01-29	2955890	1	33	97.8	0.39
+GCF_001019495.2	Staphylococcus aureus	1280	FDAARGOS_40	ASM101949v2	Complete Genome	current	2018-02-21	2889330	2	33	97.94	0.39
+GCF_001019535.2	Staphylococcus aureus	1280	FDAARGOS_42	ASM101953v2	Complete Genome	current	2018-01-29	2819334	1	33	98.72	0.39
+GCF_001019575.2	Staphylococcus aureus	1280	FDAARGOS_47	ASM101957v2	Complete Genome	current	2018-01-30	2901406	2	33	98.32	0.39
+GCF_001021875.1	Staphylococcus aureus	1280	M121	ASM102187v1	Complete Genome	current	2015-06-08	2916552	2	33	98.29	0.39
+GCF_001021895.1	Staphylococcus aureus	1280	CA15	ASM102189v1	Complete Genome	current	2015-06-08	2864278	2	33	98.25	0.45
+GCF_001027045.1	Staphylococcus aureus	1280	RKI4	ASM102704v1	Complete Genome	current	2015-06-03	2743559	2	33	96.57	0.39
+GCF_001027105.1	Staphylococcus aureus	1280	DSM 20231	ASM102710v1	Complete Genome	current	2015-06-03	2782562	2	33	98.61	0.54
+GCF_001045795.2	Staphylococcus aureus	1280	CA12	ASM104579v2	Complete Genome	current	2015-10-23	2865366	2	33	97.67	0.39
+GCF_001045995.2	Staphylococcus aureus	1280	HUV05	ASM104599v2	Complete Genome	current	2015-10-23	2915591	4	32.5	98.53	1.71
+GCF_001046095.2	Staphylococcus aureus	1280	V2200	ASM104609v2	Complete Genome	current	2015-10-23	2874372	2	33	98.47	2.04
+GCF_001183705.3	Staphylococcus aureus	1280	USA300_2014.C01	ASM118370v3	Complete Genome	current	2018-02-26	2948297	3	33	97.99	0.39
+GCF_001183725.2	Staphylococcus aureus	1280	USA300_2014.C02	ASM118372v2	Complete Genome	current	2018-01-08	2929153	3	32.5	97.99	0.47
+GCF_001278745.1	Staphylococcus aureus	1280	HOU1444-VR	ASM127874v1	Complete Genome	current	2015-09-04	2893726	4	33	98.38	0.41
+GCF_001281145.1	Staphylococcus aureus	1280	SA564	ASM128114v1	Complete Genome	current	2015-09-11	2810810	2	33	98.04	0.39
+GCF_001296985.1	Staphylococcus aureus	1280	GR2	ASM129698v1	Complete Genome	current	2015-09-22	2824170	3	33	98.54	0.74
+GCF_001298325.2	Staphylococcus aureus	1280	BA01611	ASM129832v2	Complete Genome	current	2017-03-29	2885865	1	33	98.14	0.61
+GCF_001307235.1	Staphylococcus aureus	1280	JS395	ASM130723v1	Complete Genome	current	2015-10-06	2889613	2	33	96.03	0.89
+GCF_001444345.1	Staphylococcus aureus	1280	XQ	ASM144434v1	Complete Genome	current	2015-11-17	2803594	1	33	96.85	0.48
+GCF_001457495.1	Staphylococcus aureus	1280	NCTC13435	NCTC13435	Complete Genome	current	2015-03-22	2809171	3	33	98.48	0.62
+GCF_001465635.1	Staphylococcus aureus	1280	RIVM1295	ASM146563v1	Complete Genome	current	2015-12-14	2782487	3	33	98.09	0.3
+GCF_001465675.1	Staphylococcus aureus	1280	RIVM1607	ASM146567v1	Complete Genome	current	2015-12-14	2771015	2	33	98.11	0.39
+GCF_001465755.1	Staphylococcus aureus	1280	RIVM3897	ASM146575v1	Complete Genome	current	2015-12-14	2894543	1	33	98.76	0.41
+GCF_001515665.1	Staphylococcus aureus	1280	Gv51	ASM151566v1	Complete Genome	current	2016-01-15	2990027	2	33	97.57	0.47
+GCF_001515685.1	Staphylococcus aureus	1280	Be62	ASM151568v1	Complete Genome	current	2016-01-15	3001237	2	33	97.79	0.47
+GCF_001515705.1	Staphylococcus aureus	1280	Gv88	ASM151570v1	Complete Genome	current	2016-01-15	2990923	2	33	97.86	0.47
+GCF_001515745.1	Staphylococcus aureus	1280	HC1340	ASM151574v1	Complete Genome	current	2016-01-15	3046545	1	33	98.15	0.51
+GCF_001515765.1	Staphylococcus aureus	1280	HC1335	ASM151576v1	Complete Genome	current	2016-01-15	2976370	1	33	96.49	0.47
+GCF_001548295.1	Staphylococcus aureus	1280	FDA209P	ASM154829v1	Complete Genome	current	2015-09-25	2803223	2	33	98.15	0.54
+GCF_001548415.1	Staphylococcus aureus	1280	MI	ASM154841v1	Complete Genome	current	2016-01-16	2916350	2	33	98.87	0.45
+GCF_001549655.1	Staphylococcus aureus	1280	TMUS2126	ASM154965v1	Complete Genome	current	2015-03-24	2770164	1	33	98.43	0.39
+GCF_001549675.1	Staphylococcus aureus	1280	TMUS2134	ASM154967v1	Complete Genome	current	2015-03-24	2770164	1	33	98.43	0.39
+GCF_001558795.2	Staphylococcus aureus	1280	FDAARGOS_159	ASM155879v2	Complete Genome	current	2018-02-12	2839176	2	33	98.75	2.01
+GCF_001580495.1	Staphylococcus aureus	1280	FORC_012	ASM158049v1	Complete Genome	current	2016-03-07	2815416	1	33	98.72	0.48
+GCF_001594205.1	Staphylococcus aureus	1280	MCRF184	ASM159420v1	Complete Genome	current	2016-03-21	2664662	1	33	98.35	0.62
+GCF_001611325.1	Staphylococcus aureus	1280	ST20130940	ASM161132v1	Complete Genome	current	2016-04-05	2700362	2	33	98	0.39
+GCF_001611345.1	Staphylococcus aureus	1280	ST20130941	ASM161134v1	Complete Genome	current	2016-04-05	2678881	1	33	97.69	0.39
+GCF_001611365.1	Staphylococcus aureus	1280	ST20130942	ASM161136v1	Complete Genome	current	2016-04-05	2767129	2	33	98.4	0.39
+GCF_001611385.1	Staphylococcus aureus	1280	ST20130943	ASM161138v1	Complete Genome	current	2016-04-05	2767197	2	33	98.33	0.39
+GCF_001611405.1	Staphylococcus aureus	1280	ST20130938	ASM161140v1	Complete Genome	current	2016-04-05	2746875	2	33	98.33	0.39
+GCF_001611425.1	Staphylococcus aureus	1280	ST20130939	ASM161142v1	Complete Genome	current	2016-04-05	2746829	2	33	98.33	0.39
+GCF_001618305.1	Staphylococcus aureus	1280	RIVM6519	ASM161830v1	Complete Genome	current	2016-04-11	2793465	3	33	98.54	0.39
+GCF_001640885.1	Staphylococcus aureus	1280	ZJ5499	ASM164088v1	Complete Genome	current	2016-05-09	2848095	1	33	96.75	0.39
+GCF_001640905.1	Staphylococcus aureus	1280	NCCP14558	ASM164090v1	Complete Genome	current	2016-05-09	2979876	2	33	96.75	0.39
+GCF_001640925.1	Staphylococcus aureus	1280	NCCP14562	ASM164092v1	Complete Genome	current	2016-05-09	2935598	2	33	97.74	0.39
+GCF_001641025.1	Staphylococcus aureus	1280	V521	ASM164102v1	Complete Genome	current	2016-05-09	3114278	2	33	98.07	0.39
+GCF_001641045.1	Staphylococcus aureus	1280	V605	ASM164104v1	Complete Genome	current	2016-05-09	3132482	2	32.5	98.66	0.47
+GCF_001656045.1	Staphylococcus aureus	1280	08-02119	ASM165604v1	Complete Genome	current	2016-06-03	2796894	1	33	98.37	0.42
+GCF_001656075.1	Staphylococcus aureus	1280	08-02300	ASM165607v1	Complete Genome	current	2016-06-03	2742807	1	33	98.63	0.43
+GCF_001717645.1	Staphylococcus aureus	1280	5118.N	ASM171764v3	Complete Genome	current	2018-02-20	2930131	3	32.5	97.99	0.39
+GCF_001717665.1	Staphylococcus aureus	1280	2148.N	ASM171766v2	Complete Genome	current	2018-01-08	2752262	2	33	98.75	0.33
+GCF_001717685.1	Staphylococcus aureus	1280	1971.C01	ASM171768v3	Complete Genome	current	2018-02-20	2936259	4	32.5	97.79	0.39
+GCF_001717705.1	Staphylococcus aureus	1280	1969.N	ASM171770v2	Complete Genome	current	2018-01-08	2929118	3	32.5	97.99	0.47
+GCF_001717725.1	Staphylococcus aureus	1280	1625.C01	ASM171772v2	Complete Genome	current	2017-12-29	2904982	2	33	97.99	0.39
+GCF_001717975.2	Staphylococcus aureus	1280	2148.C01	ASM171797v3	Complete Genome	current	2018-01-08	2892531	3	33	97.96	0.39
+GCF_001725965.1	Staphylococcus aureus	1280	FORC_027	ASM172596v1	Complete Genome	current	2016-09-14	2903376	1	33	98.54	0.39
+GCF_001735655.2	Staphylococcus aureus	1280	3020.C01	ASM173565v2	Complete Genome	current	2018-01-04	2929940	3	32.5	97.99	0.47
+GCF_001879545.1	Staphylococcus aureus	1280	FORC_026	ASM187954v1	Complete Genome	current	2016-11-16	2719261	1	33	98.68	0.39
+GCF_001880265.1	Staphylococcus aureus	1280	SA40TW	ASM188026v1	Complete Genome	current	2016-11-17	2771849	1	33	97.26	0.39
+GCF_001887075.1	Staphylococcus aureus	1280	LA-MRSA ST398	ASM188707v1	Complete Genome	current	2016-11-28	2841399	3	33	98.9	0.39
+GCF_001900185.1	Staphylococcus aureus	1280	HG001	ASM190018v1	Complete Genome	current	2016-12-12	2819767	1	33	98.81	0.39
+GCF_001956755.1	Staphylococcus aureus	1280	SJTUF_J27	ASM195675v1	Complete Genome	current	2017-01-18	2804759	1	33	98.51	0.8
+GCF_001956815.1	Staphylococcus aureus	1280	USA300_SUR1	ASM195681v1	Complete Genome	current	2017-01-18	2934971	3	33	97.99	0.39
+GCF_001975005.1	Staphylococcus aureus	1280	UCI62	ASM197500v1	Complete Genome	current	2017-01-30	2927237	2	33	98.38	0.58

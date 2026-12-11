@@ -1,0 +1,101 @@
+Assembly Accession	Organism Name	Organism Taxonomic ID	Organism Infraspecific Names Strain	Assembly Name	Assembly Level	Assembly Status	Assembly Release Date	Assembly Stats Total Sequence Length	Assembly Stats Number of Contigs	Assembly Stats GC Percent	CheckM completeness	CheckM contamination
+GCF_009035845.1	Acinetobacter baumannii	470	ATCC 19606	ASM903584v1	Complete Genome	current	2019-10-16	3999136	3	39	99.52	0.06
+GCF_000746605.1	Acinetobacter baumannii	470	AB31	ASM74660v1	Complete Genome	current	2014-08-29	3803317	1	39	99.78	0.82
+GCF_000746645.1	Acinetobacter baumannii	470	AB30	ASM74664v1	Complete Genome	current	2014-08-29	4335793	1	39	99.61	0.98
+GCF_000761175.1	Acinetobacter baumannii	470	Strain AbH12O-A2	ASM76117v1	Complete Genome	current	2014-10-01	3875775	1	39	99.44	1.32
+GCF_000794125.2	Acinetobacter baumannii	470	AB6870155	ASM79412v2	Complete Genome	current	2022-12-21	4003329	4	39	99.61	0.25
+GCF_000814345.1	Acinetobacter baumannii	470	6200	ASM81434v1	Complete Genome	current	2015-01-05	4073976	4	39	97.93	0.84
+GCF_000828935.1	Acinetobacter baumannii	470	IOMTU433	ASM82893v1	Complete Genome	current	2014-10-02	4190324	2	39	99.86	0.84
+GCF_000830055.1	Acinetobacter baumannii	470	A1	ASM83005v1	Complete Genome	current	2015-01-29	3917739	2	39.5	99.61	0.25
+GCF_000963815.1	Acinetobacter baumannii	470	AB5075-UW	ASM96381v1	Complete Genome	current	2015-03-27	4066980	4	39	99.57	0.17
+GCF_001026965.1	Acinetobacter baumannii	470	XH386	ASM102696v1	Complete Genome	current	2015-06-03	4199500	2	39	99.61	0.17
+GCF_001077555.2	Acinetobacter baumannii	470	B8342	ASM107755v2	Complete Genome	current	2017-05-23	3947826	1	39	98.59	0.79
+GCF_001077655.1	Acinetobacter baumannii	470	Ab04-mff	ASM107765v1	Complete Genome	current	2015-07-14	4192280	3	39	99.54	0.36
+GCF_001077675.1	Acinetobacter baumannii	470	ATCC 17978-mff	ASM107767v1	Complete Genome	current	2015-07-14	4006698	2	39	98.45	0.67
+GCF_001077965.2	Acinetobacter baumannii	470	B8300	ASM107796v2	Complete Genome	current	2017-05-31	3850058	2	39.5	99.15	1.58
+GCF_001261895.2	Acinetobacter baumannii	470		R2090	Complete Genome	current	2015-07-23	3819158	1	39	99.16	1.35
+GCF_001399655.1	Acinetobacter baumannii	470	D36	ASM139965v1	Complete Genome	current	2015-10-19	4131161	5	39	98.94	0.6
+GCF_001457535.1	Acinetobacter baumannii	470		CIP70.10	Complete Genome	current	2015-06-23	3936255	2	39	99.32	0.86
+GCF_001514375.1	Acinetobacter baumannii	470	KBN10P02143	ASM151437v1	Complete Genome	current	2016-01-14	4139396	2	39	99.19	0.17
+GCF_001517645.1	Acinetobacter baumannii	470		R2091	Complete Genome	current	2016-01-15	3947488	2	39	99.32	1.29
+GCF_001543995.1	Acinetobacter baumannii	470	YU-R612	ASM154399v1	Complete Genome	current	2016-02-02	4155251	3	39	99.26	0.5
+GCF_001573065.1	Acinetobacter baumannii	470	XH860	ASM157306v1	Complete Genome	current	2016-02-25	3846621	1	39	99.13	0.19
+GCF_001573085.1	Acinetobacter baumannii	470	XH859	ASM157308v1	Complete Genome	current	2016-02-25	3977071	1	39	99.16	0.17
+GCF_001573105.1	Acinetobacter baumannii	470	XH857	ASM157310v1	Complete Genome	current	2016-02-25	3879636	1	39	99.19	0.34
+GCF_001573125.1	Acinetobacter baumannii	470	XH856	ASM157312v1	Complete Genome	current	2016-02-25	3908399	1	39	99.58	0.17
+GCF_001578145.1	Acinetobacter baumannii	470	XH858	ASM157814v1	Complete Genome	current	2016-03-01	4172609	1	39	98.76	0.25
+GCF_001593425.2	Acinetobacter baumannii	470	ATCC 17978-VU	ASM159342v2	Complete Genome	current	2016-12-19	4004792	1	39	98.45	0.67
+GCF_001636235.1	Acinetobacter baumannii	470	3207	ASM163623v1	Complete Genome	current	2016-05-03	4092036	3	39	99	0.66
+GCF_001668465.2	Acinetobacter baumannii	470	ABUH773	ASM166846v2	Complete Genome	current	2019-01-22	3885710	2	39	99.94	0.17
+GCF_001669145.2	Acinetobacter baumannii	470	ABUH793	ASM166914v2	Complete Genome	current	2019-01-22	4107868	4	39	99.39	0.17
+GCF_001674475.2	Acinetobacter baumannii	470	ABUH763	ASM167447v2	Complete Genome	current	2019-01-22	4014469	3	39	99.58	0.17
+GCF_001674505.2	Acinetobacter baumannii	470	ABUH796	ASM167450v2	Complete Genome	current	2019-01-22	3943749	2	39	99.61	0.17
+GCF_001721705.1	Acinetobacter baumannii	470	CA-17	ASM172170v1	Complete Genome	current	2016-09-08	3719282	1	39	99.79	0.08
+GCF_001806345.1	Acinetobacter baumannii	470	KAB01	ASM180634v1	Complete Genome	current	2016-10-21	4034092	2	39	98.43	0.25
+GCF_001806365.1	Acinetobacter baumannii	470	KAB02	ASM180636v1	Complete Genome	current	2016-10-21	4086205	2	39	99.73	0.17
+GCF_001806385.1	Acinetobacter baumannii	470	KAB03	ASM180638v1	Complete Genome	current	2016-10-21	4056960	2	39	98.93	0.25
+GCF_001806405.1	Acinetobacter baumannii	470	KAB04	ASM180640v1	Complete Genome	current	2016-10-21	4128124	2	39	99.28	0.38
+GCF_001806445.1	Acinetobacter baumannii	470	KAB06	ASM180644v1	Complete Genome	current	2016-10-21	4038715	2	39	99.43	0.17
+GCF_001806465.1	Acinetobacter baumannii	470	KAB07	ASM180646v1	Complete Genome	current	2016-10-21	4054434	2	39	99.1	0.17
+GCF_001806485.1	Acinetobacter baumannii	470	KAB08	ASM180648v1	Complete Genome	current	2016-10-21	4075169	2	39	98.58	0.17
+GCF_001887305.1	Acinetobacter baumannii	470	HRAB-85	ASM188730v1	Complete Genome	current	2016-11-29	4098585	2	39	99.58	0.25
+GCF_001895125.2	Acinetobacter baumannii	470	OCU_Ac16a	ASM189512v2	Complete Genome	current	2020-07-10	4119274	4	39	99.86	0.83
+GCF_001895985.1	Acinetobacter baumannii	470	AF-673	ASM189598v1	Complete Genome	current	2016-12-09	4093104	2	39	99.16	0.17
+GCF_001896005.1	Acinetobacter baumannii	470	AF-401	ASM189600v1	Complete Genome	current	2016-12-09	4267631	2	39	99.36	1.32
+GCF_001902375.1	Acinetobacter baumannii	470	XDR-BJ83	ASM190237v1	Complete Genome	current	2016-12-13	4080621	2	39	98.51	0.17
+GCF_001908295.1	Acinetobacter baumannii	470	LAC4	ASM190829v1	Complete Genome	current	2016-12-19	3988690	3	39	98.48	0.34
+GCF_001922205.1	Acinetobacter baumannii	470	CMC-CR-MDR-Ab4	ASM192220v1	Complete Genome	current	2016-12-27	4156005	3	39	99.72	0.17
+GCF_001922225.1	Acinetobacter baumannii	470	CMC-MDR-Ab59	ASM192222v1	Complete Genome	current	2016-12-27	4076357	2	39	99.94	0.17
+GCF_001922245.1	Acinetobacter baumannii	470	CMC-CR-MDR-Ab66	ASM192224v1	Complete Genome	current	2016-12-27	4174158	3	39	99.94	0.65
+GCF_001941765.1	Acinetobacter baumannii	470	AB042	ASM194176v1	Complete Genome	current	2017-01-10	4004719	1	39	98.45	0.67
+GCF_002082625.2	Acinetobacter baumannii	470	JBA13	ASM208262v2	Complete Genome	current	2017-04-10	4065873	2	39	99.7	0.17
+GCF_002082645.1	Acinetobacter baumannii	470	CBA7	ASM208264v1	Complete Genome	current	2017-04-10	4108454	2	39	98.67	0.17
+GCF_002082685.1	Acinetobacter baumannii	470	15A34	ASM208268v1	Complete Genome	current	2017-04-10	3938733	2	39	97.95	0.17
+GCF_002082705.1	Acinetobacter baumannii	470	15A5	ASM208270v1	Complete Genome	current	2017-04-10	4049307	3	39	99.33	0.17
+GCF_002082725.1	Acinetobacter baumannii	470	USA2	ASM208272v1	Complete Genome	current	2017-04-10	3987599	2	39	99.41	0.17
+GCF_002082745.1	Acinetobacter baumannii	470	SSA6	ASM208274v1	Complete Genome	current	2017-04-10	3884414	1	39	99.02	0.17
+GCF_002082785.1	Acinetobacter baumannii	470	HWBA8	ASM208278v1	Complete Genome	current	2017-04-10	4273551	2	39	99.73	0.53
+GCF_002082805.1	Acinetobacter baumannii	470	WKA02	ASM208280v1	Complete Genome	current	2017-04-10	3870945	1	39	99.43	0.25
+GCF_002082825.1	Acinetobacter baumannii	470	USA15	ASM208282v1	Complete Genome	current	2017-04-10	4028479	2	39	98.54	0.25
+GCF_002082845.1	Acinetobacter baumannii	470	SAA14	ASM208284v1	Complete Genome	current	2017-04-10	3972565	1	39	99.3	0.17
+GCF_002082865.1	Acinetobacter baumannii	470	SSA12	ASM208286v1	Complete Genome	current	2017-04-10	4064716	3	39	99.44	0.17
+GCF_002082885.1	Acinetobacter baumannii	470	SSMA17	ASM208288v1	Complete Genome	current	2017-04-10	4023177	2	39	99.66	0.17
+GCF_002116925.1	Acinetobacter baumannii	470	ab736	ASM211692v1	Complete Genome	current	2017-05-02	3990425	2	39	99.52	0.06
+GCF_002210065.1	Acinetobacter baumannii	470	A85	ASM221006v1	Complete Genome	current	2017-06-28	4144615	6	39	99.61	0.25
+GCF_002504145.1	Acinetobacter baumannii	470	A1296	ASM250414v1	Complete Genome	current	2017-10-10	3810701	3	39	99.1	0.55
+GCF_002741415.1	Acinetobacter baumannii	470	A388	ASM274141v1	Complete Genome	current	2017-11-02	4032048	2	39	99.27	0.25
+GCF_002753915.1	Acinetobacter baumannii	470	AbPK1	ASM275391v1	Complete Genome	current	2017-11-06	4147337	3	39	99.72	0.39
+GCF_002761575.1	Acinetobacter baumannii	470	AYP-A2	ASM276157v1	Complete Genome	current	2017-11-07	4102702	2	39.5	99.58	0.17
+GCF_002762095.1	Acinetobacter baumannii	470	Ab4977	ASM276209v1	Complete Genome	current	2017-11-08	3966912	1	39	99.78	0.17
+GCF_002762115.1	Acinetobacter baumannii	470	Ab4568	ASM276211v1	Complete Genome	current	2017-11-08	4000452	1	39	99.36	0.17
+GCF_002762155.1	Acinetobacter baumannii	470	Ab4653	ASM276215v1	Complete Genome	current	2017-11-08	3913931	1	39	99.84	0.17
+GCF_002843665.1	Acinetobacter baumannii	470		ASM284366v1	Complete Genome	current	2017-12-17	4058089	2	39	99.04	0.17
+GCF_002902885.1	Acinetobacter baumannii	470	ABNIH28	ASM290288v1	Complete Genome	current	2018-01-29	4078838	5	39	98.98	1.58
+GCF_002947415.1	Acinetobacter baumannii	470	AR_0056	ASM294741v1	Complete Genome	current	2018-02-18	4188385	4	39	99.15	0.17
+GCF_002947845.1	Acinetobacter baumannii	470	AR_0063	ASM294784v1	Complete Genome	current	2018-02-18	4101751	2	39	98.45	0.66
+GCF_002948925.1	Acinetobacter baumannii	470	AR_0078	ASM294892v1	Complete Genome	current	2018-02-19	3871930	1	39	99.49	0.17
+GCF_002950495.2	Acinetobacter baumannii	470	WCHAB005133	ASM295049v2	Complete Genome	current	2019-08-16	3941678	3	39	99.94	0.17
+GCF_002996805.1	Acinetobacter baumannii	470	AR_0083	ASM299680v1	Complete Genome	current	2018-03-14	4158175	2	39.5	99.61	1.31
+GCF_002999195.2	Acinetobacter baumannii	470	WCHAB005078	ASM299919v2	Complete Genome	current	2019-08-16	4140048	4	39	99.78	0.25
+GCF_003006035.1	Acinetobacter baumannii	470	AR_0088	ASM300603v1	Complete Genome	current	2018-03-16	4228300	3	39	99.58	0.56
+GCF_003010655.1	Acinetobacter baumannii	470	AR_0102	ASM301065v1	Complete Genome	current	2018-03-19	4060325	3	39	99.94	0.17
+GCF_003010675.1	Acinetobacter baumannii	470	AR_0101	ASM301067v1	Complete Genome	current	2018-03-19	4249922	2	39	99.5	2.33
+GCF_003029495.1	Acinetobacter baumannii	470	AR_0056	ASM302949v1	Complete Genome	current	2018-04-02	4188380	4	39	99.15	0.17
+GCF_003181015.1	Acinetobacter baumannii	470	DA33098	ASM318101v1	Complete Genome	current	2018-05-31	4173004	5	39	99.27	0.17
+GCF_003264255.1	Acinetobacter baumannii	470	XH731	ASM326425v1	Complete Genome	current	2018-06-25	3979135	2	39	99.81	0.25
+GCF_003264275.1	Acinetobacter baumannii	470	XH386	ASM326427v1	Complete Genome	current	2018-06-25	4221037	2	39	99.5	0.17
+GCF_003264295.1	Acinetobacter baumannii	470	XH731	ASM326429v1	Complete Genome	current	2018-06-25	3974327	2	39	99.83	0.25
+GCF_003288775.1	Acinetobacter baumannii	470	Aba	ASM328877v1	Complete Genome	current	2018-07-05	3920467	2	39	99.27	0.25
+GCF_003296225.1	Acinetobacter baumannii	470	DA33382	ASM329622v1	Complete Genome	current	2018-07-09	4036816	4	39	98.56	0.25
+GCF_003345235.1	Acinetobacter baumannii	470	810CP	ASM334523v1	Complete Genome	current	2018-07-30	4111057	3	39	99.5	1.32
+GCF_003431385.1	Acinetobacter baumannii	470	7804	ASM343138v1	Complete Genome	current	2017-07-28	4342018	3	39	97.25	0.53
+GCF_003431865.1	Acinetobacter baumannii	470	AR_0070	ASM343186v1	Complete Genome	current	2018-02-28	4317303	5	39	99.28	0.73
+GCF_003516005.1	Acinetobacter baumannii	470	7847	ASM351600v1	Complete Genome	current	2018-09-10	4080593	3	39	99.61	0.5
+GCF_003522665.1	Acinetobacter baumannii	470	9201	ASM352266v1	Complete Genome	current	2018-09-10	4128152	2	39	99.23	0.71
+GCF_003522705.1	Acinetobacter baumannii	470	10324	ASM352270v1	Complete Genome	current	2018-09-10	3862444	4	39	98.8	0.5
+GCF_003522785.1	Acinetobacter baumannii	470	10042	ASM352278v1	Complete Genome	current	2018-09-10	4151876	3	39	99.94	1.27
+GCF_003522845.1	Acinetobacter baumannii	470	9102	ASM352284v1	Complete Genome	current	2018-09-10	4066829	2	39	99.02	0.53
+GCF_003522885.1	Acinetobacter baumannii	470	5845	ASM352288v1	Complete Genome	current	2018-09-10	3989947	2	39	99.94	0.17
+GCF_003547115.1	Acinetobacter baumannii	470	AR_0052	ASM354711v1	Complete Genome	current	2018-02-28	4288917	5	39	98.61	0.73
+GCF_003591615.1	Acinetobacter baumannii	470	XH906	ASM359161v1	Complete Genome	current	2018-09-24	3891370	1	39	99.27	0.17
+GCF_003812385.1	Acinetobacter baumannii	470	FDAARGOS_533	ASM381238v1	Complete Genome	current	2018-11-21	3885397	3	39	98.95	1.43

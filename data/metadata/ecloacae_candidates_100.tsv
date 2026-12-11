@@ -1,0 +1,83 @@
+Assembly Accession	Organism Name	Organism Taxonomic ID	Organism Infraspecific Names Strain	Assembly Name	Assembly Level	Assembly Status	Assembly Release Date	Assembly Stats Total Sequence Length	Assembly Stats Number of Contigs	Assembly Stats GC Percent	CheckM completeness	CheckM contamination
+GCF_905331265.2	Enterobacter cloacae	550		AI2999v1_cpp	Complete Genome	current	2022-05-24	5023439	3	55	99.35	0.72
+GCF_000770155.1	Enterobacter cloacae	550	GGT036	ASM77015v1	Complete Genome	current	2014-10-31	4848754	1	55	98.99	0.39
+GCF_002303275.1	Enterobacter cloacae	550	M12X01451	ASM230327v1	Complete Genome	current	2017-08-01	5087499	2	55	98.24	1.04
+GCF_002982195.1	Enterobacter cloacae	550	PIMB10EC27	ASM298219v1	Complete Genome	current	2018-03-08	5419249	3	54.5	98.55	2.23
+GCF_004193715.1	Enterobacter cloacae	550	CZ-1	ASM419371v1	Complete Genome	current	2019-02-13	4792737	1	53.5	95.46	1.86
+GCF_009707405.1	Enterobacter cloacae	550	CBG15936	ASM970740v1	Complete Genome	current	2019-11-24	5171634	3	54.5	98.29	0.89
+GCF_013376815.1	Enterobacter cloacae	550	DSM 30054	ASM1337681v1	Complete Genome	current	2020-06-30	5602610	3	54.5	98.99	0.42
+GCF_013736395.1	Enterobacter cloacae	550	RHBSTW-00490	ASM1373639v1	Complete Genome	current	2020-07-27	5298566	6	55	94.63	1.54
+GCF_016864115.1	Enterobacter cloacae	550	14240244101	ASM1686411v1	Complete Genome	current	2021-02-11	5006044	1	55	99.3	0.45
+GCF_018140965.1	Enterobacter cloacae	550	CZ862	ASM1814096v1	Complete Genome	current	2021-04-27	5472236	5	54.5	90.4	1.09
+GCF_019047105.1	Enterobacter cloacae	550	FDAARGOS 1431	ASM1904710v1	Complete Genome	current	2021-06-28	5602625	3	54.5	99.33	0.44
+GCF_020540925.1	Enterobacter cloacae	550	ECl_1.VN	ASM2054092v1	Complete Genome	current	2021-10-21	4918254	1	55	98.97	0.81
+GCF_020882135.1	Enterobacter cloacae	550	POL9	ASM2088213v1	Complete Genome	current	2021-11-16	5122200	3	54.5	98.72	1.18
+GCF_021496745.1	Enterobacter cloacae	550	MY490	ASM2149674v1	Complete Genome	current	2022-01-18	5531740	3	54.5	99.26	1.9
+GCF_021497605.1	Enterobacter cloacae	550	GX1Z-1L	ASM2149760v1	Complete Genome	current	2022-01-18	5095327	2	54.5	97.2	1.5
+GCF_022220405.1	Enterobacter cloacae	550		ASM2222040v1	Complete Genome	current	2022-02-14	5163695	6	54.5	97.59	1.07
+GCF_023238665.1	Enterobacter cloacae	550	SD21	ASM2323866v1	Complete Genome	current	2022-05-04	5173446	5	54.5	98.67	1.69
+GCF_023920605.1	Enterobacter cloacae	550	EFN743	ASM2392060v1	Complete Genome	current	2022-06-27	5407505	4	54.5	98.64	1.36
+GCF_024138875.1	Enterobacter cloacae	550	P7536	ASM2413887v1	Complete Genome	current	2022-07-05	5569846	5	54.5	93.55	2.08
+GCF_024917615.1	Enterobacter cloacae	550	3143	ASM2491761v1	Complete Genome	current	2022-09-04	5108863	3	55	99.06	0.51
+GCF_025426135.1	Enterobacter cloacae	550	2022CK-00409	ASM2542613v1	Complete Genome	current	2022-09-27	5786228	7	54.5	93.32	1.89
+GCF_029873395.1	Enterobacter cloacae	550	RMCH-M23-N	ASM2987339v1	Complete Genome	current	2023-04-26	5177965	3	54.5	98.19	0.73
+GCF_030166415.1	Enterobacter cloacae	550	TL15	ASM3016641v1	Complete Genome	current	2023-06-05	5033581	1	55	98.49	0.48
+GCF_031851625.1	Enterobacter cloacae	550	99183042147	ASM3185162v1	Complete Genome	current	2023-09-24	4854386	1	55	98.7	0.95
+GCF_032349915.1	Enterobacter cloacae	550	isolateF	ASM3234991v1	Complete Genome	current	2023-10-04	5385662	6	54.5	98.63	3.13
+GCF_032352615.1	Enterobacter cloacae	550	isolateB	ASM3235261v1	Complete Genome	current	2023-10-04	5239890	4	53.5	93.15	3.27
+GCF_033802605.1	Enterobacter cloacae	550	53EVA	ASM3380260v1	Complete Genome	current	2023-11-19	5167205	4	54.5	96.8	1.44
+GCF_040834085.1	Enterobacter cloacae	550	STK66-C	ASM4083408v1	Complete Genome	current	2024-07-24	4994650	1	55	99.24	0.74
+GCF_040892575.1	Enterobacter cloacae	550	STK49-C	ASM4089257v1	Complete Genome	current	2024-07-24	4800752	2	55	98.91	0.91
+GCF_040892585.1	Enterobacter cloacae	550	STK71-C	ASM4089258v1	Complete Genome	current	2024-07-24	4924798	1	55	99	0.71
+GCF_043974055.1	Enterobacter cloacae	550	ECC-003	ASM4397405v1	Complete Genome	current	2024-10-28	5220595	5	54.5	98.99	1.4
+GCF_045348775.1	Enterobacter cloacae	550	STK39-C	ASM4534877v1	Complete Genome	current	2024-07-24	4873501	1	55	98.57	0.61
+GCF_045348785.1	Enterobacter cloacae	550	STK48-C	ASM4534878v1	Complete Genome	current	2024-07-24	5140115	1	54.5	99.22	0.47
+GCF_046015535.1	Enterobacter cloacae	550	2024HL-01377	ASM4601553v2	Complete Genome	current	2025-11-14	4904610	1	55	98.7	0.67
+GCF_046015545.1	Enterobacter cloacae	550	2024HL-01379	ASM4601554v2	Complete Genome	current	2025-11-14	4902387	1	55	98.33	0.54
+GCF_046024435.1	Enterobacter cloacae	550	2024HL-01387	ASM4602443v2	Complete Genome	current	2025-11-14	4901319	1	55	98.05	0.54
+GCF_049600895.1	Enterobacter cloacae	550	JARB-T-NT00029	ASM4960089v1	Complete Genome	current	2025-04-15	5703619	11	54.5	98.8	3.88
+GCF_051046885.1	Enterobacter cloacae	550	19MO06SH04	ASM5104688v1	Complete Genome	current	2025-06-24	4935288	4	55	97.77	1.02
+GCF_053691555.1	Enterobacter cloacae	550	20AR0121	ASM5369155v1	Complete Genome	current	2025-11-25	5529036	7	54.5	98.78	1.44
+GCF_055812115.1	Enterobacter cloacae	550	E177	ASM5581211v1	Complete Genome	current	2026-03-12	4557402	1	57	91.52	1.09
+GCF_056116565.2	Enterobacter cloacae	550	ECC16	ASM5611656v2	Complete Genome	current	2026-07-14	4994848	4	55	93.47	2.25
+GCF_058354215.1	Enterobacter cloacae	550	8341	ASM5835421v1	Complete Genome	current	2026-06-23	5002881	3	55	99.25	1
+GCF_058354775.1	Enterobacter cloacae	550	4192	ASM5835477v1	Complete Genome	current	2026-06-23	5333845	2	54.5	99.02	0.7
+GCF_058355255.1	Enterobacter cloacae	550	3225	ASM5835525v1	Complete Genome	current	2026-06-23	4946245	2	55	98.99	0.81
+GCF_058408395.1	Enterobacter cloacae	550	8032	ASM5840839v1	Complete Genome	current	2026-06-25	4925543	1	54.5	98.97	0.52
+GCF_058408865.1	Enterobacter cloacae	550	6486	ASM5840886v1	Complete Genome	current	2026-06-25	5091528	3	55	99.24	0.84
+GCF_058408965.1	Enterobacter cloacae	550	9057	ASM5840896v1	Complete Genome	current	2026-06-25	4906772	2	55	98.76	0.58
+GCF_058409025.1	Enterobacter cloacae	550	8862	ASM5840902v1	Complete Genome	current	2026-06-25	4927228	1	55	98.93	0.42
+GCF_058409125.1	Enterobacter cloacae	550	8477	ASM5840912v1	Complete Genome	current	2026-06-25	5021034	2	55	99.01	0.36
+GCF_058409225.1	Enterobacter cloacae	550	9579	ASM5840922v1	Complete Genome	current	2026-06-25	5009332	2	55	99.33	0.36
+GCF_058409265.1	Enterobacter cloacae	550	9553	ASM5840926v1	Complete Genome	current	2026-06-25	5090644	2	55	99.19	1.83
+GCF_059429675.1	Enterobacter cloacae	550	AMC14072	ASM5942967v1	Complete Genome	current	2026-07-15	5040895	1	55	98.93	0.88
+GCF_059637555.1	Enterobacter cloacae	550	ECC-027	ASM5963755v1	Complete Genome	current	2026-07-27	5207096	8	54.5	96.17	0.96
+GCF_059640865.1	Enterobacter cloacae	550	ECC-037	ASM5964086v1	Complete Genome	current	2026-07-28	5165423	2	54.5	98.13	2.27
+GCF_059685515.1	Enterobacter cloacae	550	EC202314	ASM5968551v1	Complete Genome	current	2026-07-29	5200622	5	54.5	98.99	1.53
+GCF_059815285.1	Enterobacter cloacae	550	ENT_18_full	ASM5981528v1	Complete Genome	current	2026-08-05	5474600	3	54	98.5	1.53
+GCF_062004067.1	Enterobacter cloacae	550	LYG_2_2AN	ASM62004067v1	Complete Genome	current	2026-09-28	5203942	4	55	99.18	0.9
+GCF_905231985.1	Enterobacter cloacae	550		AI2688v1_cp	Complete Genome	current	2022-05-22	5410124	8	54.5	94.67	2.05
+GCF_905232035.1	Enterobacter cloacae	550		AI2695v1_cp	Complete Genome	current	2022-05-22	4869465	5	55	94.92	1.37
+GCF_905232455.1	Enterobacter cloacae	550		AI2615v1_cp	Complete Genome	current	2022-05-22	4977992	6	55	95	1.51
+GCF_905232525.1	Enterobacter cloacae	550		AI2659v1_cp	Complete Genome	current	2022-05-22	5348912	5	54.5	95.03	1.72
+GCF_905232845.1	Enterobacter cloacae	550		AI2774v1_cp	Complete Genome	current	2022-05-22	5120517	6	55	95	1.41
+GCF_905233055.1	Enterobacter cloacae	550		AI2798v1_cp	Complete Genome	current	2022-05-22	5140018	4	54.5	94.71	1.57
+GCF_905322485.1	Enterobacter cloacae	550		AI2620v1_cpp	Complete Genome	current	2022-05-24	5115763	6	55	94.71	3.12
+GCF_905322515.1	Enterobacter cloacae	550		AI2619v1_cpp	Complete Genome	current	2022-05-24	4947461	6	55	95.03	1.29
+GCF_905329565.2	Enterobacter cloacae	550		AI2747v1_cpp	Complete Genome	current	2022-05-24	5377272	5	54.5	95	2.21
+GCF_905329655.1	Enterobacter cloacae	550		AI2804v2_cpp	Complete Genome	current	2022-05-24	5344900	5	54.5	94.71	1.62
+GCF_905330775.1	Enterobacter cloacae	550		AI2936v1_cpp	Complete Genome	current	2022-06-24	5137274	3	54.5	95.03	1.57
+GCF_905338035.1	Enterobacter cloacae	550		AN2364v1_cp	Complete Genome	current	2022-05-24	5038243	6	55	94.75	2.29
+GCF_988228825.1	Enterobacter cloacae	550	AF117-114-WCA	AF117-114-WCA	Complete Genome	current	2026-09-04	5205982	5	54.5	95.74	2.01
+GCF_988229305.1	Enterobacter cloacae	550	AF117-21-104_contig_1_np1	AF117-21-104_contig_1_np1	Complete Genome	current	2026-09-04	4790626	1	55	97.36	0.49
+GCF_023023085.1	Enterobacter cloacae subsp. cloacae	336306	12961-yvys	ASM2302308v1	Complete Genome	current	2022-04-18	4843865	3	55	97.19	1.16
+GCF_030406505.2	Enterobacter cloacae subsp. cloacae	336306	Ecc8276_LB-HALD	ASM3040650v2	Complete Genome	current	2023-08-03	5049347	2	55	99.48	0.74
+GCF_047119245.1	Enterobacter cloacae subsp. cloacae	336306	ATCC 13047	Ecl_13047_lr_galaxy	Complete Genome	current	2025-01-24	5553166	3	54.5	99.24	0.44
+GCF_055900605.2	Enterobacter cloacae subsp. cloacae	336306	11A1213CRGN097B	ASM5590060v2	Complete Genome	current	2026-03-15	5089769	2	55	99.09	1.06
+GCF_058448555.1	Enterobacter cloacae subsp. cloacae	336306	CG2	ASM5844855v1	Complete Genome	current	2026-06-26	5127286	8	55	96.42	0.75
+GCF_058448705.1	Enterobacter cloacae subsp. cloacae	336306	CG5	ASM5844870v1	Complete Genome	current	2026-06-26	5128192	9	55	96.23	0.75
+GCF_000025565.1	Enterobacter cloacae subsp. cloacae ATCC 13047	716541	ATCC 13047	ASM2556v1	Complete Genome	current	2010-04-23	5598796	3	54.5	99.06	0.44
+GCF_043972705.1	Enterobacter cloacae subsp. dissolvens	69219	ECC-068	ASM4397270v1	Complete Genome	current	2024-10-28	5252967	2	55	99.33	0.87
+GCF_058355435.1	Enterobacter cloacae subsp. dissolvens	69219	456	ASM5835543v1	Complete Genome	current	2026-06-23	5088602	1	55	99	0.75
+GCF_988234435.1	Enterobacter cloacae subsp. dissolvens	69219	AM16-28	AM16-28	Complete Genome	current	2026-09-05	5178661	3	55	99.15	0.59
+GCF_000235765.1	Enterobacter cloacae subsp. dissolvens SDM	1104326	SDM	ASM23576v3	Complete Genome	current	2012-06-20	4968248	1	55	99.2	0.66
