@@ -1,0 +1,4 @@
+# Python 3.11 or newer is required by the PhageAgent MCP client stack.
+# These packages are needed only when the phage-download workflow step runs.
+mcp>=2,<3
+httpx2>=2.10,<3

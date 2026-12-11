@@ -1,4 +1,5 @@
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -8,10 +9,11 @@ import numpy as np
 class RepresentativeGenomeSelector:
     """Select diverse, high-quality genome representatives."""
 
-    def __init__(self, quality_file, pairwise_file, output_dir):
+    def __init__(self, quality_file, pairwise_file, output_dir, species='ecoli'):
         self.quality_file = Path(quality_file)
         self.pairwise_file = Path(pairwise_file)
         self.output_dir = Path(output_dir)
+        self.species = species
 
         self.genomes = []
         self.ani = None
@@ -177,7 +179,7 @@ class RepresentativeGenomeSelector:
 
         output_file = (
             self.output_dir /
-            "ecoli_representative_10_provisional.tsv"
+            f"{self.species}_representative_10_provisional.tsv"
         )
 
         fields = [
@@ -231,7 +233,7 @@ class RepresentativeGenomeSelector:
                 })
 
         accessions_file = (
-            self.output_dir / "ecoli_selected_10.txt"
+            self.output_dir / f"{self.species}_selected_10.txt"
         )
 
         with accessions_file.open("w") as file:
@@ -292,10 +294,27 @@ class RepresentativeGenomeSelector:
 
 if __name__ == "__main__":
 
+    parser = argparse.ArgumentParser(
+        description="Select diverse, high-quality representative genomes."
+    )
+
+    parser.add_argument(
+        "--species",
+        default="ecoli",
+        help="Species filename prefix (default: ecoli)."
+    )
+
+    args = parser.parse_args()
+    species = args.species.strip().lower()
+
+    if not species or not species.replace("_", "").replace("-", "").isalnum():
+        parser.error("Invalid species name. Use letters, numbers, _ or -.")
+
     selector = RepresentativeGenomeSelector(
-        quality_file="results/metrics/ecoli_quality_pass.tsv",
-        pairwise_file="results/metrics/ecoli_pairwise_summary.tsv",
-        output_dir="results/metrics"
+        quality_file=f"results/metrics/{species}_quality_pass.tsv",
+        pairwise_file=f"results/metrics/{species}_pairwise_summary.tsv",
+        output_dir="results/metrics",
+        species=species
     )
 
     selector.run()

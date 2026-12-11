@@ -589,7 +589,12 @@ async def main():
 
         print("\nNincs új letöltendő rekord.")
 
-        return
+        has_incomplete_records = any(
+            result["status"] in {"ERROR", "SKIPPED_API_LIMIT"}
+            for result in results
+        )
+
+        return 1 if has_incomplete_records else 0
 
     # API-kapcsolat
 
@@ -786,6 +791,9 @@ async def main():
     print("=" * 65)
 
 
+    return 1 if failed > 0 or skipped > 0 else 0
+
+
 if __name__ == "__main__":
 
-    asyncio.run(main())
+    raise SystemExit(asyncio.run(main()))
