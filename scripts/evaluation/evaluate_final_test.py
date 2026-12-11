@@ -281,7 +281,6 @@ def calculate_metrics(y_true: np.ndarray, y_pred: np.ndarray, probabilities: np.
         "weighted_f1": weighted_f1,
         # Teacher-requested label. This is the weighted F1 at argmax predictions,
         # not a threshold-optimized maximum over a precision-recall curve.
-        "Fmax_weighted_F1": weighted_f1,
         "macro_roc_auc_ovr": macro_auc,
         "macro_average_precision": macro_ap,
     }
@@ -456,7 +455,7 @@ def main() -> None:
             f"{model_name.upper()} {k}-mer | "
             f"Accuracy={metrics['accuracy']:.4f} | "
             f"Macro-F1={metrics['macro_f1']:.4f} | "
-            f"Weighted-F1/Fmax={metrics['Fmax_weighted_F1']:.4f} | "
+            f"Weighted-F1={metrics['weighted_f1']:.4f} | "
             f"ROC-AUC={metrics['macro_roc_auc_ovr']:.4f} | "
             f"Macro-AP={metrics['macro_average_precision']:.4f}"
         )
@@ -480,7 +479,7 @@ def main() -> None:
         "checkpoint", "best_epoch_validation", "test_samples",
         "test_chromosome", "test_plasmid", "test_phage", "accuracy",
         "balanced_accuracy", "macro_precision", "macro_recall", "macro_f1",
-        "weighted_f1", "Fmax_weighted_F1", "macro_roc_auc_ovr",
+        "weighted_f1", "macro_roc_auc_ovr",
         "macro_average_precision",
     ]
     write_tsv(output_dir / "test_metrics_by_model_and_k.tsv", overall_rows, metric_columns)
